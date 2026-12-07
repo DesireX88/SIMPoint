@@ -1,596 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIMPoint — বাংলাদেশের সকল সিমের অফার ও সিস্টেম গাইড</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Adsterra Popunder -->
-  <script data-cfasync="false" src="https://afders.org/1/db95525f62c812ea780b893202a6f139"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Hind Siliguri', sans-serif;
-    }
-
-    body {
-      background: #eef4fb;
-      color: #0f172a;
-      min-height: 100vh;
-      padding-bottom: 36px;
-    }
-
-    .app-shell {
-      max-width: 440px;
-      margin: 0 auto;
-      background: #f8fbff;
-      min-height: 100vh;
-      box-shadow: 0 0 25px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Top Header */
-    .top-bar {
-      background: #ffffff;
-      border-bottom: 1px solid #dbeafe;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #0284c7;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: #475569;
-    }
-
-    .live-chip {
-      background: #ecfdf5;
-      color: #059669;
-      border: 1px solid #a7f3d0;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .wrap {
-      padding: 12px 14px;
-    }
-
-    /* Ad Slot */
-    .ad-slot {
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 6px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 56px;
-      overflow: hidden;
-    }
-
-    /* Hero Banner Box */
-    .hero-banner {
-      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 65%, #e0f2fe 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-    }
-
-    .hero-banner h1 {
-      font-size: 21px;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .hero-banner p {
-      font-size: 13px;
-      color: #334155;
-      line-height: 1.5;
-    }
-
-    /* 5 SIM Row */
-    .sim-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .sim-tile {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      cursor: pointer;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
-      transition: transform 0.15s ease;
-    }
-
-    .sim-tile:active {
-      transform: scale(0.96);
-    }
-
-    .sim-top {
-      padding: 12px 4px 10px;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .c-gp { background: #0284c7; }
-    .c-robi { background: #e11d48; }
-    .c-airtel { background: #dc2626; }
-    .c-bl { background: #ea580c; }
-    .c-tt { background: #16a34a; }
-
-    .sim-action {
-      padding: 5px 2px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .a-gp { background: #0369a1; }
-    .a-robi { background: #be123c; }
-    .a-airtel { background: #b91c1c; }
-    .a-bl { background: #c2410c; }
-    .a-tt { background: #15803d; }
-
-    /* White Box */
-    .white-box {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-
-    .white-box h2 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-
-    .check-list {
-      list-style: none;
-    }
-
-    .check-list li {
-      font-size: 13.5px;
-      color: #334155;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .check-list li::before {
-      content: "✓";
-      color: #16a34a;
-      font-weight: 700;
-    }
-
-    .note-strip {
-      background: #0284c7;
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .note-strip strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    /* Step 2 & 3 */
-    .hidden {
-      display: none !important;
-    }
-
-    .op-header-box {
-      background: #0284c7;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .num-input {
-      width: 100%;
-      padding: 13px 14px;
-      font-size: 17px;
-      font-weight: 700;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      color: #0f172a;
-      background: #f8fafc;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .num-input:focus {
-      border-color: #0284c7;
-      background: #ffffff;
-    }
-
-    .btn-blue {
-      width: 100%;
-      padding: 13px;
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      font-size: 15.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-green {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      text-align: center;
-      border-radius: 12px;
-      font-size: 15.5px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .btn-outline {
-      width: 100%;
-      padding: 11px;
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    /* Live Feed */
-    .feed-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .feed-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
-    }
-
-    .feed-line:last-child {
-      border-bottom: none;
-    }
-
-    .feed-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .g-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-    }
-
-    .time-pill {
-      background: #eff6ff;
-      color: #0284c7;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .loader-circle {
-      width: 44px;
-      height: 44px;
-      border: 4px solid #dbeafe;
-      border-top-color: #0284c7;
-      border-radius: 50%;
-      margin: 14px auto;
-      animation: spinNow 0.85s linear infinite;
-    }
-
-    @keyframes spinNow {
-      to { transform: rotate(360deg); }
-    }
-
-    .done-box {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .done-box h3 {
-      color: #15803d;
-      font-size: 17px;
-      margin-bottom: 4px;
-    }
-
-    .done-box p {
-      font-size: 13.5px;
-      color: #1e293b;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      padding: 8px 0 14px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>SIMPoint — বাংলাদেশের সিম গাইড</title>
+<style>
+:root{
+  --blue:#0759cf;--blue2:#087cf0;--ink:#10264d;--muted:#667792;
+  --line:#dce8f8;--pale:#f3f8ff;--white:#fff;--green:#0ba95a;
+  --shadow:0 10px 28px rgba(20,75,145,.09);--radius:20px
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fd;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(100%,480px);margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 35px rgba(28,66,120,.06);overflow:hidden}
+header{height:68px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:-.4px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#087cf0,#063ca9);display:grid;place-items:center;color:white;font-size:22px}
+.brand small{display:block;font-size:10px;letter-spacing:.8px;color:#7485a0;font-weight:700;margin-top:1px}
+.menu{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);font-size:21px}
+main{padding:16px}
+.ad{min-height:58px;border:1px dashed #a9c5ef;border-radius:13px;background:#f4f8ff;display:flex;align-items:center;justify-content:center;text-align:center;color:#7186a8;font-size:12px;font-weight:700;overflow:hidden;margin:0 0 17px}
+.ad small{display:block;font-weight:500;font-size:10px;margin-top:3px}
+.ad.banner{min-height:66px}
+.hero{border-radius:22px;padding:23px 20px 20px;background:linear-gradient(130deg,#f0f7ff 0%,#e2efff 62%,#f8fbff 100%);position:relative;overflow:hidden;margin-bottom:18px}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;top:-80px;background:rgba(49,142,255,.12)}
+.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1px;margin-bottom:9px}
+h1{font-size:27px;line-height:1.28;margin:0 0 10px;font-weight:900;letter-spacing:-.5px}
+.hero p{margin:0;color:#536987;font-size:13px;line-height:1.7;max-width:290px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}
+.section-head h2{font-size:17px;margin:0;font-weight:850}
+.section-head span{font-size:10px;color:#7c8ba3}
+.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sim{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;text-align:left;box-shadow:0 4px 12px rgba(22,76,142,.045);min-height:88px;display:flex;align-items:center;gap:11px;transition:.18s}
+.sim:active{transform:scale(.98)}
+.sim.selected{border:2px solid var(--blue);background:#f2f7ff;box-shadow:0 0 0 3px rgba(7,89,207,.08)}
+.sim-logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:white;font-size:12px;font-weight:900;flex-shrink:0}
+.gp{background:#0877df}.robi{background:#e51d36}.airtel{background:#ed253b}.bl{background:#f36a16}.tt{background:#159b49}
+.sim b{display:block;font-size:14px}.sim small{display:block;color:#7b8aa2;font-size:10px;margin-top:3px}
+.sim .arrow{margin-left:auto;color:#8ba0bd;font-size:18px}
+.info{margin-top:17px;border:1px solid var(--line);border-radius:17px;padding:16px;background:#fff}
+.info h3{margin:0 0 10px;font-size:15px}
+.info p{margin:0;color:#647590;font-size:12px;line-height:1.8}
+.info ul{padding-left:18px;margin:9px 0 0;color:#647590;font-size:12px;line-height:1.9}
+.notice{margin-top:13px;padding:13px 14px;border-radius:14px;background:#edf5ff;color:#34577f;font-size:11px;line-height:1.7}
+.footer{padding:18px 16px 24px;text-align:center;background:#f2f7ff;border-top:1px solid var(--line);color:#71819a;font-size:10px;line-height:1.8}
+.footer b{display:block;color:#164b9d;font-size:14px}
+.hidden{display:none!important}
+.panel{border:1px solid var(--line);border-radius:21px;overflow:hidden;background:white;box-shadow:var(--shadow);margin:14px 0}
+.panel-top{padding:17px;background:linear-gradient(115deg,#0754c5,#0784f4);color:white;display:flex;align-items:center;gap:12px}
+.operator-logo{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:13px;font-weight:900}
+.panel-top strong{font-size:17px}
+.panel-top small{display:block;opacity:.82;font-size:10px;margin-top:2px}
+.panel-body{padding:18px}
+label{display:block;font-weight:800;font-size:15px;margin:0 0 11px}
+.input-wrap{display:flex;align-items:center;gap:10px;border:1.5px solid #cbdcf5;border-radius:14px;padding:0 13px;height:56px;background:#fbfdff}
+.input-wrap span{font-size:19px;color:var(--blue)}
+input{border:0;outline:0;background:transparent;width:100%;font-size:17px;color:var(--ink);letter-spacing:1px}
+input::placeholder{color:#9aa9bd;letter-spacing:0}
+.primary,.secondary{width:100%;height:52px;border:0;border-radius:14px;font-weight:850;margin-top:13px}
+.primary{color:#fff;background:linear-gradient(100deg,#0754c5,#0787f6);box-shadow:0 7px 16px rgba(7,100,220,.18)}
+.secondary{background:white;border:1px solid #cbdcf5;color:#28538d}
+.helper{font-size:10px;color:#7a8aa3;line-height:1.7;margin:9px 1px 0}
+.feed{margin:15px 0;border:1px solid var(--line);border-radius:16px;background:#f8fbff;padding:14px}
+.feed h3{font-size:13px;margin:0 0 9px}
+.feed-row{display:flex;justify-content:space-between;padding:8px 2px;border-top:1px solid #e7eef8;font-size:12px;color:#536783}
+.feed-row em{font-style:normal;color:#8a9ab1;font-size:10px}
+.demo-tag{display:inline-block;background:#fff3d9;color:#956300;padding:3px 7px;border-radius:6px;font-size:9px;font-weight:800;margin-left:5px}
+.center{text-align:center;padding:30px 18px}
+.spinner{width:66px;height:66px;border:6px solid #e2edfc;border-top-color:#087cf0;border-right-color:#087cf0;border-radius:50%;margin:6px auto 20px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center h2{font-size:21px;margin:0 0 7px}.center p{font-size:12px;color:#71819a;line-height:1.7;margin:0}
+.success-mark{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#e4f8ee;color:#0aab5c;font-size:37px;font-weight:900;margin:0 auto 15px}
+.status{background:#fff8e9;border:1px solid #f2dfb5;color:#805c16;border-radius:13px;padding:13px;font-size:12px;line-height:1.7;text-align:left;margin:16px 0}
+.masked{padding:12px;border-radius:12px;background:#f1f6ff;color:#173d78;font-weight:850;letter-spacing:1px}
+.step-label{font-size:10px;color:#7c8da6;font-weight:800;letter-spacing:1px;margin-bottom:7px}
+.back{border:0;background:none;color:#416a9f;font-weight:750;font-size:12px;padding:12px 0}
+.ad-note{font-size:10px;color:#8795aa;text-align:center;margin:-8px 0 12px}
+@media(min-width:481px){body{padding:18px 0}.wrap{border-radius:24px}}
+</style>
 </head>
 <body>
-  <div class="app-shell">
+<!-- Adsterra Popunder -->
+<script data-cfasync="false" src="https://afders.org/1/db95525f62c812ea780b893202a6f139"></script>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="brand-mark">⌁</div><div>SIMPoint<small>SMART SIM INFORMATION</small></div></div>
+  <button class="menu" aria-label="Menu" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">☰</button>
+</header>
 
-    <!-- Header -->
-    <div class="top-bar">
-      <div class="brand-box">
-        <div class="logo-circle">SP</div>
-        <div>
-          <div class="brand-title">SIMPoint</div>
-          <div class="brand-sub">স্মার্ট কানেক্ট • অফার ও সিস্টেম গাইড</div>
-        </div>
-      </div>
-      <div class="live-chip">● Live <span id="visitorCount">4,829</span></div>
-    </div>
-
-    <div class="wrap">
-
+<main>
+  <section id="home">
+    <div class="ad banner">
       <!-- Adsterra Banner 320x50 -->
-      <div class="ad-slot">
+      <div>
         <script>
-          atOptions = {
-            'key' : '3043b01c6b3dafc958e989d68ec2403f',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
+          atOptions = {'key':'3043b01c6b3dafc958e989d68ec2403f','format':'iframe','height':50,'width':320,'params':{}};
         </script>
         <script data-cfasync="false" src="https://bicea.org/22/3043b01c6b3dafc958e989d68ec2403f"></script>
       </div>
+    </div>
+    <div class="ad-note">বিজ্ঞাপন</div>
 
-      <!-- STEP 1 -->
-      <div id="step1">
-        <div class="hero-banner">
-          <h1>বাংলাদেশের সকল সিমের অফার ও সিস্টেম গাইড</h1>
-          <p>সহজে জানুন, সঠিকভাবে ব্যবহার করুন এবং উপভোগ করুন সেরা সুবিধা!</p>
-        </div>
+    <section class="hero">
+      <div class="eyebrow">SIMPOINT • BANGLADESH</div>
+      <h1>বাংলাদেশের সকল সিমের<br><span style="color:#0759cf">অফার ও তথ্য গাইড</span></h1>
+      <p>আপনার অপারেটর নির্বাচন করুন এবং সিম-সংক্রান্ত তথ্য ও অফিসিয়াল অফার দেখার নির্দেশনা জানুন।</p>
+    </section>
 
-        <div class="sim-strip">
-          <div class="sim-tile" onclick="selectSim('গ্রামীণফোন')">
-            <div class="sim-top c-gp">গ্রামীণফোন</div>
-            <div class="sim-action a-gp">জানুন →</div>
-          </div>
-          <div class="sim-tile" onclick="selectSim('রবি')">
-            <div class="sim-top c-robi">রবি</div>
-            <div class="sim-action a-robi">জানুন →</div>
-          </div>
-          <div class="sim-tile" onclick="selectSim('এয়ারটেল')">
-            <div class="sim-top c-airtel">airtel</div>
-            <div class="sim-action a-airtel">জানুন →</div>
-          </div>
-          <div class="sim-tile" onclick="selectSim('বাংলালিংক')">
-            <div class="sim-top c-bl">banglalink</div>
-            <div class="sim-action a-bl">জানুন →</div>
-          </div>
-          <div class="sim-tile" onclick="selectSim('টেলিটক')">
-            <div class="sim-top c-tt">টেলিটক</div>
-            <div class="sim-action a-tt">জানুন →</div>
-          </div>
-        </div>
+    <div class="section-head"><h2>আপনার সিম নির্বাচন করুন</h2><span>৫টি অপারেটর</span></div>
+    <div class="sim-grid" id="simGrid">
+      <button class="sim" data-sim="Grameenphone" data-short="GP" data-color="gp"><span class="sim-logo gp">GP</span><span><b>গ্রামীণফোন</b><small>Grameenphone</small></span><span class="arrow">›</span></button>
+      <button class="sim" data-sim="Robi" data-short="RB"><span class="sim-logo robi">RB</span><span><b>রবি</b><small>Robi</small></span><span class="arrow">›</span></button>
+      <button class="sim" data-sim="Airtel" data-short="AT"><span class="sim-logo airtel">A</span><span><b>এয়ারটেল</b><small>Airtel</small></span><span class="arrow">›</span></button>
+      <button class="sim" data-sim="Banglalink" data-short="BL"><span class="sim-logo bl">BL</span><span><b>বাংলালিংক</b><small>Banglalink</small></span><span class="arrow">›</span></button>
+      <button class="sim" data-sim="Teletalk" data-short="TT"><span class="sim-logo tt">TT</span><span><b>টেলিটক</b><small>Teletalk</small></span><span class="arrow">›</span></button>
+    </div>
 
-        <div class="white-box">
-          <h2>কেন SIMPoint?</h2>
-          <ul class="check-list">
-            <li>সব সিমের অফার, প্যাকেজ ও সিস্টেম এক জায়গায়</li>
-            <li>সঠিক তথ্য ও সহজ গাইডলাইন</li>
-            <li>নিরাপদ ও সহজ ধাপভিত্তিক সিস্টেম</li>
-            <li>নিয়মিত আপডেটেড তথ্য</li>
-          </ul>
-        </div>
-
-        <div class="note-strip">
-          <strong>গুরুত্বপূর্ণ নির্দেশনা:</strong>
-          সঠিক নাম্বার দিয়ে পরবর্তী ধাপে যান এবং নিয়মাবলি অনুসরণ করুন!
-        </div>
-      </div>
-
-      <!-- STEP 2 -->
-      <div id="step2" class="hidden">
-        <div class="op-header-box" id="selectedSimText">গ্রামীণফোন</div>
-
-        <div class="white-box">
-          <h2>আপনার মোবাইল নম্বর লিখুন</h2>
-          <input type="tel" id="phoneInput" class="num-input" maxlength="11" placeholder="01XXXXXXXXX">
-          <button class="btn-blue" onclick="submitNumber()">সাবমিট করুন</button>
-          <button class="btn-outline" onclick="goHome()">← অন্য সিম বেছে নিন</button>
-        </div>
-
-        <div class="white-box">
-          <div class="feed-title">~ সাম্প্রতিক কার্যক্রম</div>
-          <div id="liveFeedList"></div>
-        </div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div id="step3" class="hidden">
-        <div class="white-box">
-          <div id="processingView" style="text-align:center;">
-            <div class="loader-circle"></div>
-            <h2>প্রসেসিং হচ্ছে...</h2>
-            <p style="font-size:13px; color:#475569;">অনুগ্রহ করে অপেক্ষা করুন (প্রায় ২ সেকেন্ড)</p>
-          </div>
-
-          <div id="resultView" class="hidden">
-            <div class="done-box">
-              <h3>সফলভাবে সম্পন্ন হয়েছে!</h3>
-              <p>আপনার নম্বর: <strong id="maskedUserPhone">01712****84</strong></p>
-            </div>
-
-            <a href="https://asiafilm.org/4/043df537dd8af8a591cb670b7be7a503" target="_blank" rel="noopener noreferrer" class="btn-green">
-              পরবর্তী ধাপ →
-            </a>
-            <button class="btn-outline" onclick="goHome()">হোমে ফিরে যান</button>
-          </div>
-        </div>
-      </div>
-
+    <div class="ad" style="margin-top:17px;min-height:95px">
       <!-- Adsterra Native Banner -->
-      <div class="white-box" style="padding:10px;">
+      <div style="width:100%">
+        <div style="font-size:10px;margin-bottom:5px">বিজ্ঞাপন</div>
         <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/1a9b7b984f51cb1aa3e7b5617fef739b"></script>
         <div id="container-1a9b7b984f51cb1aa3e7b5617fef739b"></div>
       </div>
-
-      <div class="footer-note">© 2026 SIMPoint • সর্বস্বত্ব সংরক্ষিত</div>
     </div>
-  </div>
 
-  <!-- Adsterra Social Bar -->
-  <script data-cfasync="false" src="https://bicea.org/14/71e3a9ee5508979c4829469c409d6575"></script>
+    <section class="info" id="guide">
+      <h3>SIMPoint কীভাবে কাজ করে</h3>
+      <p>SIMPoint একটি স্বাধীন তথ্যভিত্তিক গাইড। এখানে অপারেটর নির্বাচন করে সংশ্লিষ্ট সিমের তথ্য দেখার নির্দেশনা পাওয়া যাবে।</p>
+      <ul>
+        <li>সঠিক অপারেটর নির্বাচন করুন।</li>
+        <li>নম্বর লিখলে সেটি শুধু এই ব্রাউজারেই ফরম্যাট যাচাইয়ের জন্য ব্যবহৃত হবে।</li>
+        <li>আপনার নম্বর কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না।</li>
+        <li>প্রকৃত অফার যাচাই করতে অপারেটরের অফিসিয়াল অ্যাপ বা ওয়েবসাইট ব্যবহার করুন।</li>
+      </ul>
+      <div class="notice"><b>গুরুত্বপূর্ণ:</b> SIMPoint কোনো মোবাইল অপারেটরের অফিসিয়াল ওয়েবসাইট নয়। অপারেটরের লাইভ API সংযুক্ত না থাকায় এখানে ব্যক্তিগত অফার বা ব্যালেন্স যাচাই করা হয় না।</div>
+    </section>
+  </section>
 
-  <script>
-    const sampleFeed = [
-      { num: '01712****84', time: '2m আগে' },
-      { num: '01839****21', time: '3m আগে' },
-      { num: '01676****55', time: '4m আগে' },
-      { num: '01924****73', time: '5m আগে' },
-      { num: '01798****62', time: '6m আগে' }
-    ];
+  <section id="numberStep" class="hidden">
+    <div class="step-label">STEP 02 / NUMBER DETAILS</div>
+    <div class="panel">
+      <div class="panel-top"><div class="operator-logo" id="operatorLogo">GP</div><div><strong id="operatorName">Grameenphone</strong><small>নির্বাচিত অপারেটর</small></div></div>
+      <div class="panel-body">
+        <label for="mobile">আপনার ১১ সংখ্যার মোবাইল নম্বর লিখুন</label>
+        <div class="input-wrap"><span>☎</span><input id="mobile" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel-national"></div>
+        <p class="helper">নম্বরটি আপনার ডিভাইসেই থাকবে। SIMPoint কোনো OTP চাইবে না এবং নম্বর সংগ্রহ করবে না।</p>
+        <button class="primary" id="submitNumber">এগিয়ে যান</button>
+        <button class="back" id="backHome">← সিম নির্বাচন পরিবর্তন করুন</button>
+      </div>
+    </div>
 
-    let feedIndex = 0;
+    <div class="feed">
+      <h3>নমুনা নম্বর ফরম্যাট <span class="demo-tag">ডেমো</span></h3>
+      <div class="feed-row"><span>01712****84</span><em>উদাহরণ</em></div>
+      <div class="feed-row"><span>01839****21</span><em>উদাহরণ</em></div>
+      <div class="feed-row"><span>01967****32</span><em>উদাহরণ</em></div>
+      <p class="helper">এগুলো কেবল ফরম্যাট বোঝানোর নমুনা; কোনো বাস্তব ব্যবহারকারী বা লাইভ কার্যক্রমের তথ্য নয়।</p>
+    </div>
+    <div class="ad"><div>বিজ্ঞাপন স্থান <small>Adsterra Banner / Native placement</small></div></div>
+  </section>
 
-    function renderFeed() {
-      const box = document.getElementById('liveFeedList');
-      if (!box) return;
-      box.innerHTML = '';
-      for (let i = 0; i < sampleFeed.length; i++) {
-        const item = sampleFeed[(feedIndex + i) % sampleFeed.length];
-        const row = document.createElement('div');
-        row.className = 'feed-line';
-        row.innerHTML = `<div class="feed-left"><span class="g-dot"></span><span>${item.num}</span></div><span class="time-pill">${item.time}</span>`;
-        box.appendChild(row);
-      }
-      feedIndex = (feedIndex + 1) % sampleFeed.length;
-    }
+  <section id="loadingStep" class="hidden">
+    <div class="panel center">
+      <div class="spinner"></div>
+      <h2>তথ্য প্রস্তুত করা হচ্ছে</h2>
+      <p>আপনার দেওয়া নম্বরের ফরম্যাট পরীক্ষা করা হচ্ছে।<br>অনুগ্রহ করে অপেক্ষা করুন।</p>
+    </div>
+  </section>
 
-    renderFeed();
-    setInterval(renderFeed, 2500);
+  <section id="resultStep" class="hidden">
+    <div class="panel center">
+      <div class="success-mark">✓</div>
+      <h2>নম্বরের ফরম্যাট সঠিক</h2>
+      <p>আপনার দেওয়া নম্বরটি ১১ সংখ্যার ফরম্যাটের সঙ্গে মিলে গেছে।</p>
+      <div class="masked" id="maskedNumber">01*********</div>
+      <div class="status"><b>অফার যাচাইয়ের অবস্থা</b><br>এই সাইটে অপারেটরের লাইভ অফার-ডেটাবেস সংযুক্ত নেই। তাই আপনার নম্বরের কোনো অফার যাচাই বা নিশ্চিত করা হয়নি। সর্বশেষ তথ্য জানতে অপারেটরের অফিসিয়াল অ্যাপ বা ওয়েবসাইট দেখুন।</div>
+      <a class="primary" id="directLinkAd" href="https://asiafilm.org/4/043df537dd8af8a591cb670b7be7a503" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none">বিজ্ঞাপন দেখুন / Direct Link</a>
+      <button class="secondary" id="officialInfo">অপারেটরের অফিসিয়াল তথ্য</button>
+      <button class="secondary" id="restart">হোমে ফিরে যান</button>
+    </div>
+    <div class="ad"><div>বিজ্ঞাপন স্থান <small>স্পন্সরড কনটেন্ট</small></div></div>
+    <div class="ad" style="min-height:90px"><div>Native Advertisement</div></div>
+  </section>
+</main>
 
-    setInterval(() => {
-      const el = document.getElementById('visitorCount');
-      if (!el) return;
-      let val = parseInt(el.innerText.replace(/,/g, ''), 10);
-      val += Math.floor(Math.random() * 2) + 1;
-      el.innerText = val.toLocaleString();
-    }, 4000);
+<footer class="footer">
+  <b>SIMPoint</b>
+  বাংলাদেশের সিম-সংক্রান্ত তথ্যের স্বাধীন গাইড<br>
+  SIMPoint কোনো অপারেটরের সঙ্গে অনুমোদিত বা সংশ্লিষ্ট নয়।
+</footer>
+</div>
 
-    function selectSim(simName) {
-      document.getElementById('selectedSimText').innerText = simName;
-      document.getElementById('step1').classList.add('hidden');
-      document.getElementById('step2').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function submitNumber() {
-      const phone = document.getElementById('phoneInput').value.trim();
-      if (!/^01[3-9]\d{8}$/.test(phone)) {
-        alert('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)');
-        return;
-      }
-
-      const masked = phone.slice(0, 5) + '****' + phone.slice(-2);
-      document.getElementById('maskedUserPhone').innerText = masked;
-
-      document.getElementById('step2').classList.add('hidden');
-      document.getElementById('step3').classList.remove('hidden');
-      document.getElementById('processingView').classList.remove('hidden');
-      document.getElementById('resultView').classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      setTimeout(() => {
-        document.getElementById('processingView').classList.add('hidden');
-        document.getElementById('resultView').classList.remove('hidden');
-      }, 2000);
-    }
-
-    function goHome() {
-      document.getElementById('phoneInput').value = '';
-      document.getElementById('step2').classList.add('hidden');
-      document.getElementById('step3').classList.add('hidden');
-      document.getElementById('step1').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  </script>
+<script>
+const operators={
+  Grameenphone:{short:"GP",url:"https://www.grameenphone.com/"},
+  Robi:{short:"RB",url:"https://www.robi.com.bd/"},
+  Airtel:{short:"A",url:"https://www.airtel.com.bd/"},
+  Banglalink:{short:"BL",url:"https://www.banglalink.net/"},
+  Teletalk:{short:"TT",url:"https://www.teletalk.com.bd/"}
+};
+let selected="";
+const sections=["home","numberStep","loadingStep","resultStep"];
+function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".sim").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    selected=btn.dataset.sim;
+    document.getElementById("operatorName").textContent=selected;
+    document.getElementById("operatorLogo").textContent=operators[selected].short;
+    document.getElementById("mobile").value="";
+    show("numberStep");
+  });
+});
+document.getElementById("backHome").addEventListener("click",()=>show("home"));
+document.getElementById("submitNumber").addEventListener("click",()=>{
+  const n=document.getElementById("mobile").value.replace(/\D/g,"");
+  if(!/^01[3-9]\d{8}$/.test(n)){
+    alert("সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর লিখুন।");
+    return;
+  }
+  show("loadingStep");
+  setTimeout(()=>{
+    document.getElementById("maskedNumber").textContent=n.slice(0,5)+"****"+n.slice(-2);
+    show("resultStep");
+  },5000);
+});
+document.getElementById("officialInfo").addEventListener("click",()=>{
+  if(selected) window.open(operators[selected].url,"_blank","noopener,noreferrer");
+});
+document.getElementById("restart").addEventListener("click",()=>show("home"));
+</script>
+<!-- Adsterra Social Bar -->
+<script data-cfasync="false" src="https://bicea.org/14/71e3a9ee5508979c4829469c409d6575"></script>
 </body>
 </html>
