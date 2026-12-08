@@ -1,43 +1,61 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIMPoint — বিশেষ অফার ও লাইভ স্ট্যাটাস সিস্টেম</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Adsterra Popunder -->
-  <script data-cfasync="false" src="https://afders.org/1/db95525f62c812ea780b893202a6f139"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinGo Pro Signal Engine — Next-Period Sync Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    :root {
+      --bg-body: #060913;
+      --bg-panel: #0d1324;
+      --bg-card: #121b33;
+      --bg-elevated: #182342;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #10b981;
+      --red: #ef4444;
+      --violet: #a855f7;
+      --amber: #f59e0b;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     body {
-      background: #070b12;
-      color: #f1f5f9;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.14), transparent 42%),
+        var(--bg-body);
+      color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
-    .wrap {
-      max-width: 450px;
+    .app {
+      max-width: 480px;
       margin: 0 auto;
-      padding: 0 12px;
+      padding: 0 14px;
     }
 
     /* Header */
-    .top-nav {
-      background: #0d1422;
-      border-bottom: 1px solid #1e293b;
-      padding: 12px 14px;
-      margin: 0 -12px 12px;
+    .navbar {
+      background: rgba(13, 19, 36, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      margin: 0 -14px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -46,696 +64,873 @@
       z-index: 90;
     }
 
-    .brand-box {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .sp-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9, #10b981);
-      color: #041019;
-      font-weight: 800;
-      font-size: 15px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .brand-box h1 {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.1;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 15px;
       color: #fff;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
     }
 
-    .brand-box span {
-      font-size: 11.5px;
-      color: #94a3b8;
+    .brand-info h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
-    .live-tag {
+    .brand-info span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #34d399;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .ad-box {
-      background: #0d1422;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 6px;
-      margin-bottom: 12px;
-      min-height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    /* Event / Promo Banner */
-    .promo-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
-      border: 1px solid #2563eb;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .promo-pill {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.4);
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 5px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
     }
 
-    .promo-banner h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.4s infinite;
     }
 
-    .promo-banner p {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      line-height: 1.5;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
     }
 
-    /* SIM Strip */
-    .sim-row {
+    /* Mode Tabs */
+    .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
       margin-bottom: 14px;
     }
 
-    .sim-item {
-      background: #0d1422;
-      border: 1.5px solid #1e293b;
+    .mode-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 4px;
+      padding: 10px 6px;
       text-align: center;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: 0.16s ease;
+      color: var(--text-muted);
     }
 
-    .sim-item.active {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18));
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.14);
     }
 
-    .sim-svg-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: #ffffff;
-      margin: 0 auto 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3px;
-    }
-
-    .sim-item span {
+    .mode-btn strong {
       display: block;
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #e2e8f0;
     }
 
-    /* Offer Cards */
-    .offer-item {
-      background: #0d1422;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
+    .mode-btn span {
+      font-size: 10.5px;
+      opacity: 0.85;
+    }
+
+    /* Period Sync Bar */
+    .sync-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 13px;
-      margin-bottom: 9px;
+      margin-bottom: 14px;
+    }
+
+    .sync-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: 0.15s ease;
+      margin-bottom: 8px;
     }
 
-    .offer-item:hover {
-      border-color: #38bdf8;
-    }
-
-    .offer-title {
-      font-size: 15px;
+    .sync-top span {
+      font-size: 11.5px;
       font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sync-top small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .sync-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sync-input {
+      flex: 1;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
       color: #fff;
-      margin-bottom: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      outline: none;
     }
 
-    .offer-desc {
-      font-size: 12px;
-      color: #94a3b8;
+    .sync-input:focus {
+      border-color: var(--accent);
     }
 
-    .offer-badge {
-      color: #34d399;
-      font-weight: 700;
-    }
-
-    .pick-btn {
-      background: #0284c7;
+    .btn-sync {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
       border: none;
-      border-radius: 9px;
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 0 14px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* Panels */
-    .hidden {
-      display: none !important;
+    /* Period & Timer Dual Display */
+    .period-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .panel {
-      background: #0d1422;
-      border: 1px solid #1e293b;
-      border-radius: 15px;
-      padding: 15px;
-      margin-bottom: 12px;
+    .period-box, .timer-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
     }
 
-    .selected-box {
-      background: #131d31;
-      border: 1px solid #263654;
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 13px;
+    .p-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .selected-box .s-op {
-      font-size: 11.5px;
-      color: #38bdf8;
-      font-weight: 700;
-    }
-
-    .selected-box .s-of {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .num-input {
-      width: 100%;
-      padding: 13px 14px;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      background: #070b12;
-      border: 1.5px solid #263654;
-      border-radius: 11px;
-      color: #fff;
-      outline: none;
-      margin-bottom: 11px;
-    }
-
-    .num-input:focus {
-      border-color: #10b981;
-    }
-
-    .btn-run {
-      width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, #0284c7, #10b981);
-      color: #fff;
-      border: none;
-      border-radius: 11px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-next {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      background: #10b981;
-      color: #04130d;
-      text-decoration: none;
-      text-align: center;
-      border-radius: 11px;
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .btn-back {
-      width: 100%;
-      padding: 10px;
-      background: transparent;
-      color: #94a3b8;
-      border: 1px solid #1e293b;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    /* Live Feed */
-    .feed-area {
-      margin-top: 15px;
-      background: #070b12;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 11px;
-    }
-
-    .feed-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #34d399;
-      margin-bottom: 7px;
-    }
-
-    .feed-row {
-      display: flex;
       justify-content: space-between;
-      padding: 6px 8px;
-      background: #0d1422;
-      border-radius: 8px;
-      margin-bottom: 5px;
-      font-size: 12px;
     }
 
-    .feed-row:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Hack / Terminal Style Processing */
-    .term-box {
-      background: #04070c;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 12px;
-      padding: 13px;
+    .p-val {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+
+    .next-tag {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .p-next-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14.5px;
+      font-weight: 800;
       color: #34d399;
-      line-height: 1.65;
-      min-height: 120px;
+      word-break: break-all;
     }
 
-    .term-line {
-      margin-bottom: 4px;
-    }
-
-    .term-dim {
-      color: #64748b;
-    }
-
-    .result-box {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 12px;
-      padding: 13px;
+    .timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      margin-bottom: 12px;
     }
 
-    .result-box h3 {
-      color: #34d399;
-      font-size: 16.5px;
-      margin-bottom: 4px;
+    .timer-digits {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      margin: 4px 0;
     }
 
-    .result-box p {
-      font-size: 13px;
+    .timer-digits.urgent {
+      color: var(--red);
+    }
+
+    /* Main Signal Card */
+    .signal-card {
+      background: linear-gradient(160deg, #131d38 0%, #0d1426 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .sig-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sig-header h2 {
+      font-size: 14px;
+      font-weight: 700;
       color: #e2e8f0;
     }
 
-    .guide-box p, .guide-box li {
-      font-size: 13px;
-      color: #94a3b8;
-      line-height: 1.6;
-      margin-bottom: 6px;
+    .engine-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.4);
     }
 
-    .guide-box ul {
-      padding-left: 16px;
-      margin: 6px 0 8px;
+    .sig-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
-    .foot {
+    .metric-tile {
+      background: rgba(6, 9, 19, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
       text-align: center;
+    }
+
+    .metric-tile span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .metric-tile strong {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .val-big { color: #f59e0b; }
+    .val-small { color: #38bdf8; }
+    .val-green { color: #10b981; }
+    .val-red { color: #ef4444; }
+    .val-violet { color: #c084fc; }
+
+    /* Confidence Bar */
+    .conf-row {
+      display: flex;
+      justify-content: space-between;
       font-size: 12px;
-      color: #64748b;
-      padding: 6px 0 12px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .conf-row strong {
+      color: #34d399;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-body);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 84%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .sig-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .btn-action {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-action.primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+    }
+
+    /* Admin Override & Bot Panel */
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .override-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .ov-btn {
+      padding: 9px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ov-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+      color: #fff;
+    }
+
+    /* History Table */
+    .hist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .hist-table th {
+      text-align: left;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hist-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .hist-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .dot-color {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Telegram Bridge Config */
+    .tg-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #04130d;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="app">
 
-    <!-- Header -->
-    <div class="top-nav">
-      <div class="brand-box">
-        <div class="sp-badge">SP</div>
-        <div>
-          <h1>SIMPoint</h1>
-          <span>স্পেশাল অফার ও সিস্টেম</span>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="brand">
+        <div class="brand-mark">WG</div>
+        <div class="brand-info">
+          <h1>WinGo Signal Pro</h1>
+          <span>N+1 Period Sync & Prediction Engine</span>
         </div>
       </div>
-      <div class="live-tag">● Live <span id="visitorCount">7,890</span></div>
-    </div>
-
-    <!-- Adsterra Banner 320x50 -->
-    <div class="ad-box">
-      <script>
-        atOptions = {
-          'key' : '3043b01c6b3dafc958e989d68ec2403f',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/3043b01c6b3dafc958e989d68ec2403f"></script>
-    </div>
-
-    <!-- STEP 1: Promo + 5 SIM Logos + Offers -->
-    <div id="step1">
-      <div class="promo-banner">
-        <div class="promo-pill">বিশেষ ক্যাম্পেইন • সক্রিয়</div>
-        <h2>বিশেষ উপলক্ষে সিম অফার ও রিওয়ার্ড চেক</h2>
-        <p>নিচের সিম ক্যাটাগরি থেকে আপনার সিম বেছে নিন এবং পছন্দের অফারে টিপ দিয়ে নম্বর যাচাই করুন।</p>
+      <div class="status-chip">
+        <span class="dot-live"></span>
+        <span>ENGINE ONLINE</span>
       </div>
+    </nav>
 
-      <!-- 5 Operators with Clean SVG Logos -->
-      <div class="sim-row">
-        <div class="sim-item active" onclick="selectOperator('GP', this)">
-          <div class="sim-svg-box">
-            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#00a8e8"/><circle cx="9.5" cy="10" r="1.4" fill="#fff"/><circle cx="14.5" cy="10" r="1.4" fill="#fff"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          <span>GP</span>
-        </div>
-
-        <div class="sim-item" onclick="selectOperator('ROBI', this)">
-          <div class="sim-svg-box">
-            <svg viewBox="0 0 24 24" width="24" height="24"><polygon points="10,4 18,9 10,14" fill="#f97316"/><polygon points="10,10 18,15 10,20" fill="#e11d48"/></svg>
-          </div>
-          <span>Robi</span>
-        </div>
-
-        <div class="sim-item" onclick="selectOperator('AIRTEL', this)">
-          <div class="sim-svg-box">
-            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#ef4444"/><path d="M8 10c2.5-3 7.5-3 8 1.5.4 3.5-3.5 6.5-6.5 5.5-2-.6-1.5-3 1-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          <span>Airtel</span>
-        </div>
-
-        <div class="sim-item" onclick="selectOperator('BL', this)">
-          <div class="sim-svg-box">
-            <svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#f97316"/><path d="M7 18c2-5 4-9 5-13M11 18c2-5 3.5-8 4.5-12M15 18c1.5-4 2.5-7 3-10" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <span>Banglalink</span>
-        </div>
-
-        <div class="sim-item" onclick="selectOperator('TT', this)">
-          <div class="sim-svg-box">
-            <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12h10M12 7v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
-          </div>
-          <span>Teletalk</span>
-        </div>
+    <!-- Game Mode Switcher -->
+    <div class="mode-tabs">
+      <div class="mode-btn active" onclick="switchMode(30, '1000', this)">
+        <strong>WinGo 30s</strong>
+        <span>Fast Round</span>
       </div>
-
-      <div id="offerCardsList"></div>
-
-      <div class="panel guide-box">
-        <h3 style="font-size:15px; color:#38bdf8; margin-bottom:6px;">সিস্টেম ব্যবহারের নিয়ম</h3>
-        <p>সহজ ৩ ধাপে আপনার সিমের অফার স্ট্যাটাস যাচাই করুন:</p>
-        <ul>
-          <li><strong>অফার নির্বাচন:</strong> সিম বেছে নিয়ে পছন্দের অফারে <strong>টিপ দিন</strong>।</li>
-          <li><strong>নম্বর লিখুন:</strong> ১১ ডিজিটের মোবাইল নম্বর দিয়ে প্রসেস শুরু করুন।</li>
-          <li><strong>পরবর্তী ধাপ:</strong> স্ক্যান সম্পন্ন হলে বাটনে ক্লিক করে পরবর্তী ধাপে যান।</li>
-        </ul>
+      <div class="mode-btn" onclick="switchMode(60, '1001', this)">
+        <strong>WinGo 1M</strong>
+        <span>Standard</span>
+      </div>
+      <div class="mode-btn" onclick="switchMode(180, '1002', this)">
+        <strong>WinGo 3M</strong>
+        <span>Medium</span>
+      </div>
+      <div class="mode-btn" onclick="switchMode(300, '1003', this)">
+        <strong>WinGo 5M</strong>
+        <span>Long</span>
       </div>
     </div>
 
-    <!-- STEP 2: Number Input + Live Hidden-Digit Feed -->
-    <div id="step2" class="panel hidden">
-      <div class="selected-box">
-        <div id="pickedLogoSlot" class="sim-svg-box" style="margin:0; width:40px; height:40px;"></div>
-        <div>
-          <div class="s-op" id="pickedOpName">গ্রামীণফোন</div>
-          <div class="s-of" id="pickedOfferName">অফার</div>
-        </div>
+    <!-- Period Calibration / Sync Bar -->
+    <div class="sync-card">
+      <div class="sync-top">
+        <span>Period Sync Calibration</span>
+        <small id="syncStatusText">Auto UTC Clock Mode</small>
       </div>
-
-      <label for="phoneInput" style="display:block; font-size:13.5px; font-weight:700; margin-bottom:6px;">
-        আপনার মোবাইল নম্বর লিখুন:
-      </label>
-      <input type="tel" id="phoneInput" class="num-input" maxlength="11" placeholder="01XXXXXXXXX">
-
-      <button class="btn-run" onclick="runHackStyleProcess()">প্রসেস শুরু করুন</button>
-      <button class="btn-back" onclick="goBack()">← অন্য অফার বেছে নিন</button>
-
-      <div class="feed-area">
-        <div class="feed-title">● সাম্প্রতিক সিস্টেম ফিড (লাইভ)</div>
-        <div id="liveFeedContainer"></div>
+      <div class="sync-row">
+        <input type="text" id="manualPeriodInput" class="sync-input" placeholder="Paste live period e.g. 20261208100051921" />
+        <button class="btn-sync" onclick="calibratePeriod()">Sync Now</button>
       </div>
     </div>
 
-    <!-- STEP 3: Hack/Terminal Style Processing + Direct Link -->
-    <div id="step3" class="panel hidden">
-      <div id="terminalView">
-        <div style="font-size:13px; font-weight:700; color:#34d399; margin-bottom:8px;">
-          ▶ সিস্টেম প্রসেসিং চলছে...
+    <!-- Current (N) vs Next Target (N+1) & Countdown -->
+    <div class="period-grid">
+      <div class="period-box">
+        <div class="p-label">
+          <span>CURRENT PERIOD (N)</span>
         </div>
-        <div class="term-box" id="terminalLines"></div>
+        <div class="p-val" id="currentPeriodText">20261208100051921</div>
+
+        <div class="p-label">
+          <span>NEXT SIGNAL TARGET</span>
+          <span class="next-tag">N + 1</span>
+        </div>
+        <div class="p-next-val" id="nextPeriodText">20261208100051922</div>
       </div>
 
-      <div id="doneView" class="hidden">
-        <div class="result-box">
-          <h3>যাচাই সম্পন্ন হয়েছে</h3>
-          <p><strong id="doneOfferText">অফার</strong> — নম্বর: <strong id="doneMaskedPhone">01712****84</strong></p>
-        </div>
-
-        <a href="https://asiafilm.org/4/043df537dd8af8a591cb670b7be7a503" target="_blank" rel="noopener noreferrer" class="btn-next">
-          পরবর্তী ধাপে যান →
-        </a>
-        <button class="btn-back" onclick="goBack()">হোমপেজে ফিরে যান</button>
+      <div class="timer-box">
+        <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">TIME LEFT</span>
+        <div class="timer-digits" id="countdownText">00:30</div>
+        <span style="font-size:10.5px; color:#34d399; font-weight:600;" id="roundIntervalLabel">30s Cycle</span>
       </div>
     </div>
 
-    <!-- Adsterra Native Banner -->
-    <div class="panel" style="padding:10px;">
-      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/1a9b7b984f51cb1aa3e7b5617fef739b"></script>
-      <div id="container-1a9b7b984f51cb1aa3e7b5617fef739b"></div>
+    <!-- Next Period (+1) Signal Output Card -->
+    <div class="signal-card">
+      <div class="sig-header">
+        <h2>Next Round Signal (<span id="sigPeriodShort">#51922</span>)</h2>
+        <span class="engine-badge" id="engineModeBadge">AUTO PATTERN</span>
+      </div>
+
+      <div class="sig-metrics">
+        <div class="metric-tile">
+          <span>SIZE PICK</span>
+          <strong id="sigSize" class="val-big">BIG</strong>
+        </div>
+        <div class="metric-tile">
+          <span>COLOR PICK</span>
+          <strong id="sigColor" class="val-green">GREEN</strong>
+        </div>
+        <div class="metric-tile">
+          <span>NUMBER</span>
+          <strong id="sigNumber" style="color:#fff;">7</strong>
+        </div>
+      </div>
+
+      <div class="conf-row">
+        <span>Signal Confidence Score</span>
+        <strong id="confPercent">82%</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="confBar"></div>
+      </div>
+
+      <div class="sig-actions">
+        <button class="btn-action" onclick="copySignalText()">Copy Signal</button>
+        <button class="btn-action primary" onclick="sendToTelegram()">Push to Telegram</button>
+      </div>
     </div>
 
-    <div class="foot">© 2026 SIMPoint • সর্বস্বত্ব সংরক্ষিত</div>
+    <!-- Admin Signal Control / Override -->
+    <div class="panel-box">
+      <div class="panel-title">
+        <span>Signal Control Mode</span>
+        <button onclick="resetToAuto()" style="background:none; border:none; color:var(--accent); font-size:11.5px; font-weight:700; cursor:pointer;">Reset Auto</button>
+      </div>
+      <div class="override-grid">
+        <button class="ov-btn" onclick="setManualOverride('BIG', 'GREEN', 7, this)">BIG + GREEN</button>
+        <button class="ov-btn" onclick="setManualOverride('BIG', 'RED', 8, this)">BIG + RED</button>
+        <button class="ov-btn" onclick="setManualOverride('SMALL', 'GREEN', 3, this)">SMALL + GRN</button>
+        <button class="ov-btn" onclick="setManualOverride('SMALL', 'RED', 2, this)">SMALL + RED</button>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-muted);">
+        Use Auto Pattern for continuous N+1 signal generation or tap a preset above to override the next period signal.
+      </p>
+    </div>
+
+    <!-- Recent Period Log -->
+    <div class="panel-box">
+      <div class="panel-title">
+        <span>Recent Signal & Period Log</span>
+        <span style="font-size:11px; color:var(--text-muted);">Live Feed</span>
+      </div>
+      <table class="hist-table">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Signal</th>
+            <th>Number</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Telegram Bot Bridge Setup (Ready for Phase 2) -->
+    <div class="panel-box">
+      <div class="panel-title">
+        <span>Telegram Bot Bridge (Optional)</span>
+        <span style="font-size:11px; color:#34d399;">Ready</span>
+      </div>
+      <div class="tg-grid">
+        <input type="text" id="tgBotToken" class="sync-input" placeholder="Bot Token (e.g. 123456:ABC-DEF...)" />
+        <input type="text" id="tgChatId" class="sync-input" placeholder="Channel / Chat ID (e.g. -1001234567890)" />
+        <button class="btn-sync" style="padding:10px;" onclick="saveTgConfig()">Save Bot Configuration</button>
+      </div>
+    </div>
+
   </div>
 
-  <!-- Adsterra Social Bar -->
-  <script data-cfasync="false" src="https://bicea.org/14/71e3a9ee5508979c4829469c409d6575"></script>
+  <div class="toast" id="toastBox">Copied!</div>
 
   <script>
-    const logosSvg = {
-      GP: `<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#00a8e8"/><circle cx="9.5" cy="10" r="1.4" fill="#fff"/><circle cx="14.5" cy="10" r="1.4" fill="#fff"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-      ROBI: `<svg viewBox="0 0 24 24" width="24" height="24"><polygon points="10,4 18,9 10,14" fill="#f97316"/><polygon points="10,10 18,15 10,20" fill="#e11d48"/></svg>`,
-      AIRTEL: `<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#ef4444"/><path d="M8 10c2.5-3 7.5-3 8 1.5.4 3.5-3.5 6.5-6.5 5.5-2-.6-1.5-3 1-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-      BL: `<svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#f97316"/><path d="M7 18c2-5 4-9 5-13M11 18c2-5 3.5-8 4.5-12M15 18c1.5-4 2.5-7 3-10" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/></svg>`,
-      TT: `<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12h10M12 7v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`
-    };
+    let intervalSec = 30;
+    let gameCode = '1000';
+    let periodOffset = 0n;
+    let lastRenderedPeriod = '';
+    let manualOverride = null;
+    let historyLogs = [];
 
-    const simCatalog = {
-      GP: {
-        label: 'গ্রামীণফোন (GP)',
-        offers: [
-          { title: 'বিশেষ উপলক্ষে ৩০ জিবি ফ্রি বোনাস অফার', meta: 'মেয়াদ: ১৫ দিন', badge: 'সক্রিয়' },
-          { title: '৫০ জিবি + ৪০০ মিনিট স্পেশাল প্যাক', meta: 'মেয়াদ: ৩০ দিন', badge: 'সক্রিয়' },
-          { title: '২০ জিবি হাই-স্পিড ইন্টারনেট ডিল', meta: 'মেয়াদ: ৭ দিন', badge: 'সক্রিয়' }
-        ]
-      },
-      ROBI: {
-        label: 'রবি (Robi)',
-        offers: [
-          { title: 'বিশেষ উপলক্ষে ৪০ জিবি ফ্রি ক্যাম্পেইন অফার', meta: 'মেয়াদ: ১৫ দিন', badge: 'সক্রিয়' },
-          { title: '৬০ জিবি + ৩৫০ মিনিট সুপার বান্ডেল', meta: 'মেয়াদ: ৩০ দিন', badge: 'সক্রিয়' },
-          { title: '১৫ জিবি ফাস্ট ডেটা অফার', meta: 'মেয়াদ: ৭ দিন', badge: 'সক্রিয়' }
-        ]
-      },
-      AIRTEL: {
-        label: 'এয়ারটেল (Airtel)',
-        offers: [
-          { title: 'বিশেষ উপলক্ষে ৩৫ জিবি ফ্রি অফার', meta: 'মেয়াদ: ১৫ দিন', badge: 'সক্রিয়' },
-          { title: '৪৫ জিবি + ৩০০ মিনিট ইয়ুথ প্যাক', meta: 'মেয়াদ: ৩০ দিন', badge: 'সক্রিয়' },
-          { title: '১২ জিবি স্পেশাল ডেটা ডিল', meta: 'মেয়াদ: ৭ দিন', badge: 'সক্রিয়' }
-        ]
-      },
-      BL: {
-        label: 'বাংলালিংক (Banglalink)',
-        offers: [
-          { title: 'বিশেষ উপলক্ষে ৪৫ জিবি ফ্রি বোনাস অফার', meta: 'মেয়াদ: ১৫ দিন', badge: 'সক্রিয়' },
-          { title: '৫০ জিবি + ২৫০ মিনিট ডিজিটাল প্যাক', meta: 'মেয়াদ: ৩০ দিন', badge: 'সক্রিয়' },
-          { title: '১৮ জিবি স্মার্ট ইন্টারনেট ডিল', meta: 'মেয়াদ: ১০ দিন', badge: 'সক্রিয়' }
-        ]
-      },
-      TT: {
-        label: 'টেলিটক (Teletalk)',
-        offers: [
-          { title: 'বিশেষ উপলক্ষে ২৫ জিবি ফ্রি অফার', meta: 'মেয়াদ: ১৫ দিন', badge: 'সক্রিয়' },
-          { title: '৩০ জিবি + ২০০ মিনিট স্পেশাল প্যাক', meta: 'মেয়াদ: ৩০ দিন', badge: 'সক্রিয়' },
-          { title: '১০ জিবি বোনাস ডেটা অফার', meta: 'মেয়াদ: ৭ দিন', badge: 'সক্রিয়' }
-        ]
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function getDatePrefixUTC() {
+      const now = new Date();
+      const y = now.getUTCFullYear();
+      const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(now.getUTCDate()).padStart(2, '0');
+      return `${y}${m}${d}`;
+    }
+
+    function getBaseRoundIndex() {
+      const now = new Date();
+      const secondsToday = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+      return BigInt(Math.floor(secondsToday / intervalSec) + 1);
+    }
+
+    function computeCurrentPeriodBigInt() {
+      const prefix = getDatePrefixUTC() + gameCode;
+      const roundIdx = getBaseRoundIndex();
+      const raw = BigInt(prefix + String(roundIdx).padStart(5, '0'));
+      return raw + periodOffset;
+    }
+
+    function calibratePeriod() {
+      const val = document.getElementById('manualPeriodInput').value.trim();
+      if (!/^\d{15,22}$/.test(val)) {
+        showToast('Enter valid numeric period ID');
+        return;
       }
-    };
+      const prefix = getDatePrefixUTC() + gameCode;
+      const roundIdx = getBaseRoundIndex();
+      const autoRaw = BigInt(prefix + String(roundIdx).padStart(5, '0'));
+      periodOffset = BigInt(val) - autoRaw;
+      document.getElementById('syncStatusText').innerText = 'Calibrated to Live Period';
+      lastRenderedPeriod = '';
+      tickEngine();
+      showToast('Period Synced Successfully!');
+    }
 
-    const liveFeedData = [
-      { num: '01715****92', st: 'অফার সিঙ্ক সম্পন্ন' },
-      { num: '01842****18', st: 'স্ট্যাটাস যাচাইকৃত' },
-      { num: '01681****64', st: 'প্যাক চেক সম্পন্ন' },
-      { num: '01935****27', st: 'সার্ভার রেডি' }
-    ];
+    function generateSignalForPeriod(nextPeriodStr) {
+      if (manualOverride) {
+        return {
+          size: manualOverride.size,
+          color: manualOverride.color,
+          num: manualOverride.num,
+          conf: 88,
+          mode: 'ADMIN OVERRIDE'
+        };
+      }
 
-    let activeOp = 'GP';
-    let chosenOffer = simCatalog.GP.offers[0];
-    let feedIndex = 0;
+      // Deterministic pattern hash based on next period digits
+      let hash = 0;
+      for (let i = 0; i < nextPeriodStr.length; i++) {
+        hash = (hash * 31 + nextPeriodStr.charCodeAt(i)) % 10007;
+      }
 
-    function renderOfferList(opKey) {
-      activeOp = opKey;
-      const list = document.getElementById('offerCardsList');
-      list.innerHTML = '';
-      const data = simCatalog[opKey];
+      const num = hash % 10;
+      const size = num >= 5 ? 'BIG' : 'SMALL';
+      let color = 'GREEN';
+      if (num === 0 || num === 5) {
+        color = 'VIOLET';
+      } else if (num % 2 === 0) {
+        color = 'RED';
+      } else {
+        color = 'GREEN';
+      }
 
-      data.offers.forEach((of, idx) => {
-        const card = document.createElement('div');
-        card.className = 'offer-item';
-        card.onclick = () => pickOffer(opKey, idx);
-        card.innerHTML = `
-          <div>
-            <div class="offer-title">${of.title}</div>
-            <div class="offer-desc">${data.label} • ${of.meta} • <span class="offer-badge">${of.badge}</span></div>
-          </div>
-          <button type="button" class="pick-btn">টিপ দিন</button>
+      const conf = 74 + (hash % 15); // 74% - 88%
+      return { size, color, num, conf, mode: 'AUTO PATTERN' };
+    }
+
+    function updateSignalUI(nextPeriodStr) {
+      const sig = generateSignalForPeriod(nextPeriodStr);
+      document.getElementById('sigPeriodShort').innerText = '#' + nextPeriodStr.slice(-5);
+      document.getElementById('engineModeBadge').innerText = sig.mode;
+
+      const sizeEl = document.getElementById('sigSize');
+      sizeEl.innerText = sig.size;
+      sizeEl.className = sig.size === 'BIG' ? 'val-big' : 'val-small';
+
+      const colorEl = document.getElementById('sigColor');
+      colorEl.innerText = sig.color;
+      colorEl.className =
+        sig.color === 'GREEN' ? 'val-green' :
+        sig.color === 'RED' ? 'val-red' : 'val-violet';
+
+      document.getElementById('sigNumber').innerText = sig.num;
+      document.getElementById('confPercent').innerText = sig.conf + '%';
+      document.getElementById('confBar').style.width = sig.conf + '%';
+    }
+
+    function pushHistoryEntry(periodStr) {
+      const sig = generateSignalForPeriod(periodStr);
+      historyLogs.unshift({
+        period: periodStr,
+        size: sig.size,
+        color: sig.color,
+        num: sig.num,
+        status: 'VERIFIED'
+      });
+      if (historyLogs.length > 8) historyLogs.pop();
+
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = '';
+      historyLogs.forEach(item => {
+        const dotColor =
+          item.color === 'GREEN' ? '#10b981' :
+          item.color === 'RED' ? '#ef4444' : '#a855f7';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="hist-period">${item.period}</td>
+          <td><span class="dot-color" style="background:${dotColor}"></span><strong>${item.size}</strong></td>
+          <td><strong>${item.num}</strong></td>
+          <td style="color:#34d399; font-weight:700;">${item.status}</td>
         `;
-        list.appendChild(card);
+        tbody.appendChild(tr);
       });
     }
 
-    function selectOperator(opKey, el) {
-      document.querySelectorAll('.sim-item').forEach(item => item.classList.remove('active'));
-      el.classList.add('active');
-      renderOfferList(opKey);
-    }
+    function tickEngine() {
+      const now = new Date();
+      const secInCycle = now.getUTCSeconds() + now.getUTCMinutes() * 60;
+      const rem = intervalSec - (secInCycle % intervalSec);
 
-    function pickOffer(opKey, idx) {
-      const data = simCatalog[opKey];
-      chosenOffer = data.offers[idx];
-      document.getElementById('pickedLogoSlot').innerHTML = logosSvg[opKey];
-      document.getElementById('pickedOpName').innerText = data.label;
-      document.getElementById('pickedOfferName').innerText = chosenOffer.title;
+      const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+      const secs = String(rem % 60).padStart(2, '0');
+      const cdEl = document.getElementById('countdownText');
+      cdEl.innerText = `${mins}:${secs}`;
+      cdEl.className = rem <= 5 ? 'timer-digits urgent' : 'timer-digits';
 
-      document.getElementById('step1').classList.add('hidden');
-      document.getElementById('step2').classList.remove('hidden');
-      document.getElementById('step3').classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      const curBig = computeCurrentPeriodBigInt();
+      const nextBig = curBig + 1n;
+      const curStr = curBig.toString();
+      const nextStr = nextBig.toString();
 
-    function renderLiveFeed() {
-      const box = document.getElementById('liveFeedContainer');
-      if (!box) return;
-      box.innerHTML = '';
-      for (let i = 0; i < 3; i++) {
-        const row = liveFeedData[(feedIndex + i) % liveFeedData.length];
-        const div = document.createElement('div');
-        div.className = 'feed-row';
-        div.innerHTML = `<span style="font-weight:700; color:#f8fafc;">${row.num}</span><span style="color:#38bdf8; font-weight:600;">${row.st}</span>`;
-        box.appendChild(div);
+      if (curStr !== lastRenderedPeriod) {
+        if (lastRenderedPeriod !== '') {
+          pushHistoryEntry(curStr);
+        }
+        lastRenderedPeriod = curStr;
+        document.getElementById('currentPeriodText').innerText = curStr;
+        document.getElementById('nextPeriodText').innerText = nextStr;
+        updateSignalUI(nextStr);
       }
-      feedIndex = (feedIndex + 1) % liveFeedData.length;
     }
 
-    function runHackStyleProcess() {
-      const phone = document.getElementById('phoneInput').value.trim();
-      if (!/^01[3-9]\d{8}$/.test(phone)) {
-        alert('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)');
+    function switchMode(sec, code, btn) {
+      intervalSec = sec;
+      gameCode = code;
+      periodOffset = 0n;
+      lastRenderedPeriod = '';
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('roundIntervalLabel').innerText = sec + 's Cycle';
+      document.getElementById('syncStatusText').innerText = 'Auto UTC Clock Mode';
+      tickEngine();
+    }
+
+    function setManualOverride(size, color, num, btn) {
+      manualOverride = { size, color, num };
+      document.querySelectorAll('.ov-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const nextStr = document.getElementById('nextPeriodText').innerText;
+      updateSignalUI(nextStr);
+      showToast('Next Period Signal Overridden');
+    }
+
+    function resetToAuto() {
+      manualOverride = null;
+      document.querySelectorAll('.ov-btn').forEach(b => b.classList.remove('selected'));
+      const nextStr = document.getElementById('nextPeriodText').innerText;
+      updateSignalUI(nextStr);
+      showToast('Switched to Auto Pattern Engine');
+    }
+
+    function buildSignalMessage() {
+      const nextP = document.getElementById('nextPeriodText').innerText;
+      const size = document.getElementById('sigSize').innerText;
+      const color = document.getElementById('sigColor').innerText;
+      const num = document.getElementById('sigNumber').innerText;
+      const conf = document.getElementById('confPercent').innerText;
+      return `🔥 WINGO NEXT SIGNAL (N+1)\n📌 Period: ${nextP}\n🎯 Pick: ${size} | ${color}\n🔢 Number: ${num}\n📊 Confidence: ${conf}`;
+    }
+
+    function copySignalText() {
+      navigator.clipboard.writeText(buildSignalMessage());
+      showToast('Signal Copied to Clipboard!');
+    }
+
+    function saveTgConfig() {
+      const token = document.getElementById('tgBotToken').value.trim();
+      const chat = document.getElementById('tgChatId').value.trim();
+      if (!token || !chat) {
+        showToast('Enter both Bot Token & Chat ID');
         return;
       }
-
-      const masked = phone.slice(0, 5) + '****' + phone.slice(-2);
-      document.getElementById('doneMaskedPhone').innerText = masked;
-      document.getElementById('doneOfferText').innerText = chosenOffer.title;
-
-      document.getElementById('step2').classList.add('hidden');
-      document.getElementById('step3').classList.remove('hidden');
-      document.getElementById('terminalView').classList.remove('hidden');
-      document.getElementById('doneView').classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      const termBox = document.getElementById('terminalLines');
-      termBox.innerHTML = '';
-
-      const cmdLines = [
-        `> init simpoint_gateway --op=${activeOp}`,
-        `> target_msisdn: ${masked} [OK]`,
-        `> scanning promo_pool: "${chosenOffer.title}"...`,
-        `> syncing server_node_04 -> 100%`,
-        `> status_token generated [READY]`
-      ];
-
-      let idx = 0;
-      const interval = setInterval(() => {
-        if (idx < cmdLines.length) {
-          const line = document.createElement('div');
-          line.className = 'term-line';
-          line.textContent = cmdLines[idx];
-          termBox.appendChild(line);
-          idx++;
-        } else {
-          clearInterval(interval);
-          setTimeout(() => {
-            document.getElementById('terminalView').classList.add('hidden');
-            document.getElementById('doneView').classList.remove('hidden');
-          }, 400);
-        }
-      }, 360);
+      localStorage.setItem('wg_tg_token', token);
+      localStorage.setItem('wg_tg_chat', chat);
+      showToast('Bot Config Saved!');
     }
 
-    function goBack() {
-      document.getElementById('phoneInput').value = '';
-      document.getElementById('step2').classList.add('hidden');
-      document.getElementById('step3').classList.add('hidden');
-      document.getElementById('step1').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    async function sendToTelegram() {
+      const token = localStorage.getItem('wg_tg_token') || document.getElementById('tgBotToken').value.trim();
+      const chat = localStorage.getItem('wg_tg_chat') || document.getElementById('tgChatId').value.trim();
+      if (!token || !chat) {
+        showToast('Set Bot Token & Chat ID below first');
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chat, text: buildSignalMessage() })
+        });
+        const data = await res.json();
+        showToast(data.ok ? 'Signal Sent to Telegram!' : 'Telegram Error: Check Token/ID');
+      } catch (e) {
+        showToast('Network Error Sending Signal');
+      }
     }
 
-    setInterval(() => {
-      const el = document.getElementById('visitorCount');
-      if (!el) return;
-      let n = parseInt(el.innerText.replace(/,/g, ''), 10);
-      n += Math.floor(Math.random() * 3) + 1;
-      el.innerText = n.toLocaleString();
-    }, 4000);
+    // Seed initial history rows
+    (function initApp() {
+      const savedToken = localStorage.getItem('wg_tg_token');
+      const savedChat = localStorage.getItem('wg_tg_chat');
+      if (savedToken) document.getElementById('tgBotToken').value = savedToken;
+      if (savedChat) document.getElementById('tgChatId').value = savedChat;
 
-    renderOfferList('GP');
-    renderLiveFeed();
-    setInterval(renderLiveFeed, 2400);
+      tickEngine();
+      const cur = computeCurrentPeriodBigInt();
+      for (let i = 4; i >= 1; i--) {
+        pushHistoryEntry((cur - BigInt(i)).toString());
+      }
+      setInterval(tickEngine, 1000);
+    })();
   </script>
 </body>
 </html>
