@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VIP AI Signal Card</title>
+  <title>ST Team — AI Signal Panel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -22,46 +22,42 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.24), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.2), transparent 45%),
-        #070a14;
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.18), transparent 45%),
+        #050814;
     }
 
-    @keyframes neonShift {
+    @keyframes borderGlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.65)); }
-      50% { filter: drop-shadow(0 0 22px rgba(236, 72, 153, 0.8)); }
-    }
-
-    /* Fast Draggable Bubble */
-    .bubble {
+    /* Small Floating Logo Bubble */
+    .float-logo {
       position: fixed;
       left: 0;
       top: 0;
-      width: 62px;
-      height: 62px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #f59e0b);
-      background-size: 300% 300%;
-      animation: neonShift 4s ease infinite, pulseGlow 2.4s ease-in-out infinite;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
+      background-size: 250% 250%;
+      animation: borderGlow 4s ease infinite;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
       z-index: 300;
       touch-action: none;
       user-select: none;
       will-change: transform;
     }
 
-    .bubble-core {
+    .float-logo-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #0d1226;
+      background: #090e20;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,7 +65,7 @@
       pointer-events: none;
     }
 
-    .bubble-core img {
+    .float-logo-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -77,80 +73,78 @@
       z-index: 2;
     }
 
-    .fallback-badge {
+    .logo-fallback {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
-      color: #fff;
-      background: linear-gradient(135deg, #1e1b4b, #311042);
+      color: #38bdf8;
       z-index: 1;
     }
 
-    /* Fast Draggable Glowing Neon Card */
-    .card-frame {
+    /* Compact Draggable Panel */
+    .panel-wrap {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(320px, calc(100vw - 24px));
-      border-radius: 20px;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22c55e, #22d3ee);
-      background-size: 300% 300%;
-      animation: neonShift 5s ease infinite;
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.45), 0 18px 45px rgba(0, 0, 0, 0.8);
+      width: min(295px, calc(100vw - 24px));
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(145deg, #22d3ee, #a855f7, #ec4899);
+      background-size: 250% 250%;
+      animation: borderGlow 5s ease infinite;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), 0 16px 38px rgba(0, 0, 0, 0.75);
       z-index: 200;
       user-select: none;
       will-change: transform;
     }
 
-    .card-body {
-      background: rgba(8, 12, 26, 0.96);
-      border-radius: 18px;
-      padding: 13px;
+    .panel-box {
+      background: rgba(7, 11, 24, 0.96);
+      border-radius: 16px;
+      padding: 11px;
       color: #f8fafc;
     }
 
-    .card-head {
+    .panel-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 9px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
       touch-action: none;
       cursor: grab;
     }
 
-    .card-head:active {
+    .panel-top:active {
       cursor: grabbing;
     }
 
-    .head-user {
+    .brand-mini {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       pointer-events: none;
     }
 
-    .mini-avatar {
-      width: 30px;
-      height: 30px;
+    .brand-pic {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid #22d3ee;
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+      border: 1.5px solid #22d3ee;
       position: relative;
-      background: #141b36;
+      background: #101730;
       flex-shrink: 0;
     }
 
-    .mini-avatar img {
+    .brand-pic img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -158,36 +152,51 @@
       z-index: 2;
     }
 
-    .mini-fb {
+    .brand-pic span {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       color: #22d3ee;
       z-index: 1;
     }
 
-    .card-title {
+    .brand-txt {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: #fff;
-      text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
     }
 
-    .btn-hide {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      color: #e2e8f0;
-      font-size: 10px;
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .online-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .btn-x {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 3px 7px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
@@ -195,209 +204,195 @@
       display: none !important;
     }
 
-    /* Lock View */
-    .lock-box {
+    /* Key Gate */
+    .key-form {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding: 4px 0;
+      gap: 8px;
     }
 
-    .pass-in {
+    .key-in {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(34, 211, 238, 0.55);
-      background: #101730;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(34, 211, 238, 0.5);
+      background: #0d142b;
       color: #fff;
-      font-family: 'Orbitron', sans-serif;
       font-size: 12px;
+      font-weight: 700;
       text-align: center;
-      letter-spacing: 1.5px;
       outline: none;
     }
 
-    .btn-go {
+    .btn-act {
       width: 100%;
-      padding: 11px;
+      padding: 10px;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
       color: #fff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
     }
 
-    .err-msg {
+    .err-note {
       color: #f87171;
-      font-size: 11px;
+      font-size: 10.5px;
       text-align: center;
-      min-height: 14px;
+      min-height: 13px;
       font-weight: 700;
     }
 
-    /* Period & Auto 30s Timer Row */
-    .top-meta {
+    /* Signal & Next Number Row */
+    .sig-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 7px;
-      margin-bottom: 9px;
-    }
-
-    .meta-box {
-      background: #101730;
-      border: 1px solid rgba(34, 211, 238, 0.32);
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-family: 'Orbitron', sans-serif;
-    }
-
-    .meta-box small {
-      display: block;
-      font-size: 9px;
-      color: #94a3b8;
-      margin-bottom: 2px;
-    }
-
-    .meta-box strong {
-      font-size: 12px;
-      color: #22d3ee;
-      letter-spacing: 0.8px;
-    }
-
-    .timer-box {
-      background: #101730;
-      border: 1px solid rgba(236, 72, 153, 0.4);
-      border-radius: 10px;
-      padding: 7px 6px;
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-    }
-
-    .timer-box small {
-      display: block;
-      font-size: 9px;
-      color: #94a3b8;
-      margin-bottom: 2px;
-    }
-
-    .timer-box strong {
-      font-size: 13px;
-      color: #4ade80;
-    }
-
-    /* Big / Small Box */
-    .choice-box {
-      background: linear-gradient(145deg, rgba(18, 26, 54, 0.95), rgba(11, 16, 36, 0.98));
-      border: 1.5px solid rgba(34, 211, 238, 0.5);
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2), inset 0 0 14px rgba(168, 85, 247, 0.16);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
       margin-bottom: 8px;
     }
 
-    .choice-text {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #38bdf8;
-      text-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
-    }
-
-    .choice-text.small {
-      color: #f472b6;
-      text-shadow: 0 0 16px rgba(244, 114, 182, 0.75);
-    }
-
-    .num-card {
-      background: #101730;
-      border: 1px solid rgba(236, 72, 153, 0.45);
+    .sig-box, .num-box {
+      background: #0d142b;
+      border: 1px solid rgba(34, 211, 238, 0.35);
       border-radius: 10px;
-      padding: 8px;
+      padding: 8px 6px;
       text-align: center;
-      margin-bottom: 9px;
+    }
+
+    .num-box {
+      border-color: rgba(236, 72, 153, 0.4);
+    }
+
+    .box-lbl {
+      display: block;
+      font-size: 9px;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .sig-val {
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      color: #fb7185;
+      font-size: 18px;
+      font-weight: 900;
+      color: #4ade80;
       letter-spacing: 1px;
     }
 
-    .conf-head {
+    .sig-val.small {
+      color: #f472b6;
+    }
+
+    .num-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #e879f9;
+    }
+
+    /* Confidence */
+    .conf-row {
+      background: #0d142b;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+    }
+
+    .conf-top {
       display: flex;
       justify-content: space-between;
-      font-family: 'Orbitron', sans-serif;
       font-size: 10px;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .conf-head span { color: #94a3b8; }
-    .conf-head strong { color: #4ade80; font-size: 11.5px; }
+    .conf-top span { color: #cbd5e1; }
+    .conf-top strong { color: #22d3ee; font-family: 'Orbitron', sans-serif; }
 
-    .conf-track {
+    .bar-bg {
       width: 100%;
-      height: 7px;
-      background: #090d1b;
+      height: 6px;
+      background: #060913;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
     }
 
-    .conf-fill {
+    .bar-fill {
       height: 100%;
-      width: 93%;
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #22c55e);
+      width: 94%;
+      background: linear-gradient(90deg, #22d3ee, #4ade80);
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
-    .hist-hdr {
-      background: linear-gradient(90deg, rgba(34, 211, 238, 0.25), rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.25));
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: 8px;
-      padding: 6px;
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .hist-box {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    /* Compact History */
+    .hist-wrap {
+      background: #0d142b;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      border-radius: 10px;
+      padding: 7px;
       margin-bottom: 8px;
     }
 
-    .h-line {
-      background: #0d1328;
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      border-radius: 7px;
-      padding: 5px 8px;
+    .hist-top {
       display: flex;
       justify-content: space-between;
-      font-family: 'Orbitron', sans-serif;
+      align-items: center;
       font-size: 10px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+      padding: 0 2px;
+    }
+
+    .timer-txt {
+      font-family: 'Orbitron', sans-serif;
+      color: #4ade80;
+      font-size: 10px;
+    }
+
+    .hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .h-item {
+      background: #080d1d;
+      border-radius: 6px;
+      padding: 4px 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
       font-weight: 700;
     }
 
-    .btn-lock-small {
+    .tg-btn {
+      display: block;
       width: 100%;
-      padding: 7px;
+      padding: 8px;
+      border-radius: 9px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .lock-link {
+      width: 100%;
+      padding: 6px;
       border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: #101730;
-      color: #cbd5e1;
-      font-family: 'Orbitron', sans-serif;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: transparent;
+      color: #94a3b8;
       font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
@@ -406,261 +401,263 @@
 </head>
 <body>
 
-  <!-- Floating Avatar Bubble -->
-  <div class="bubble" id="bubble">
-    <div class="bubble-core">
-      <div class="fallback-badge">AI</div>
-      <img src="./avatar.jpg" alt="Avatar" onload="this.style.opacity=1" onerror="this.remove()" />
+  <!-- Floating Logo Bubble -->
+  <div class="float-logo" id="floatLogo">
+    <div class="float-logo-inner">
+      <div class="logo-fallback">AI</div>
+      <img src="./avatar.jpg" alt="Logo" onerror="this.remove()" />
     </div>
   </div>
 
-  <!-- Floating Glowing Signal Card -->
-  <div class="card-frame" id="cardFrame">
-    <div class="card-body">
+  <!-- Compact Floating Panel -->
+  <div class="panel-wrap" id="panelWrap">
+    <div class="panel-box">
 
-      <div class="card-head" id="cardHead">
-        <div class="head-user">
-          <div class="mini-avatar">
-            <div class="mini-fb">AI</div>
-            <img src="./avatar.jpg" alt="Mini" onerror="this.remove()" />
+      <div class="panel-top" id="panelDragHead">
+        <div class="brand-mini">
+          <div class="brand-pic">
+            <span>AI</span>
+            <img src="./avatar.jpg" alt="Icon" onerror="this.remove()" />
           </div>
-          <div class="card-title">VIP AI SIGNAL</div>
+          <div class="brand-txt">SIGNAL PANEL</div>
         </div>
-        <button class="btn-hide" onclick="toggleCard()">HIDE</button>
+        <div class="top-right">
+          <span class="online-tag">● Online</span>
+          <button class="btn-x" onclick="togglePanel()">HIDE</button>
+        </div>
       </div>
 
-      <!-- Password Screen -->
-      <div id="lockScreen" class="lock-box">
-        <input type="password" id="passInput" class="pass-in" placeholder="ENTER PASSWORD" />
-        <button class="btn-go" onclick="unlockCard()">ACTIVATE</button>
-        <div class="err-msg" id="errBox"></div>
+      <!-- Access Key Screen -->
+      <div id="lockScreen" class="key-form">
+        <input type="password" id="keyInput" class="key-in" placeholder="Enter Access Key" />
+        <button class="btn-act" onclick="activatePanel()">Activate</button>
+        <div class="err-note" id="errNote"></div>
       </div>
 
-      <!-- Auto 30s Signal Screen -->
-      <div id="signalScreen" class="hidden">
-        <div class="top-meta">
-          <div class="meta-box">
-            <small>PERIOD (N+1)</small>
-            <strong id="periodOut">0533</strong>
+      <!-- Active Signal Screen -->
+      <div id="mainScreen" class="hidden">
+        <div class="sig-grid">
+          <div class="sig-box">
+            <span class="box-lbl">Current Signal</span>
+            <div class="sig-val" id="sigVal">BIG</div>
           </div>
-          <div class="timer-box">
-            <small>AUTO 30S</small>
-            <strong id="secOut">30s</strong>
+          <div class="num-box">
+            <span class="box-lbl">Next Number</span>
+            <div class="num-val" id="numVal">6</div>
           </div>
         </div>
 
-        <div class="choice-box">
-          <div class="choice-text" id="choiceOut">BIG</div>
+        <div class="conf-row">
+          <div class="conf-top">
+            <span>Confidence</span>
+            <strong id="confVal">94%</strong>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" id="confFill"></div>
+          </div>
         </div>
 
-        <div class="num-card" id="numOut">NUM : 7</div>
-
-        <div class="conf-head">
-          <span>CONFIDENCE</span>
-          <strong id="confOut">93%</strong>
-        </div>
-        <div class="conf-track">
-          <div class="conf-fill" id="confFill"></div>
+        <div class="hist-wrap">
+          <div class="hist-top">
+            <span>Live Signals History</span>
+            <span class="timer-txt" id="secLeft">30s</span>
+          </div>
+          <div class="hist-list" id="histList"></div>
         </div>
 
-        <div class="hist-hdr">LIVE HISTORY</div>
-        <div class="hist-box" id="histBox"></div>
+        <a id="tgLink" href="https://t.me/your_channel_here" target="_blank" rel="noopener noreferrer" class="tg-btn">
+          Join Telegram Channel
+        </a>
 
-        <button class="btn-lock-small" onclick="lockCard()">LOCK PANEL</button>
+        <button class="lock-link" onclick="lockPanel()">Lock Key</button>
       </div>
 
     </div>
   </div>
 
   <script>
-    const PASS_CODE = '1234';
-    const CYCLE_SECONDS = 30;
+    const ACCESS_KEY = '1234';
+    const CYCLE_SEC = 30;
+    const startSec = Math.floor(Date.now() / 1000);
+    let serialId = 1048;
+    let lastTickStep = -1;
 
-    // Anchor auto 30s cycle to current time
-    const startEpochSec = Math.floor(Date.now() / 1000);
-    let basePeriod = 533;
-    let lastStep = -1;
-    let historyArr = [
-      { p: '0532', pick: 'BIG', st: 'WIN' },
-      { p: '0531', pick: 'SMALL', st: 'WIN' },
-      { p: '0530', pick: 'SMALL', st: 'WIN' },
-      { p: '0529', pick: 'BIG', st: 'WIN' }
+    let rows = [
+      { id: '#1047', pick: 'BIG', st: 'WIN', tm: '10:44 PM' },
+      { id: '#1046', pick: 'SMALL', st: 'WIN', tm: '10:43 PM' },
+      { id: '#1045', pick: 'BIG', st: 'WIN', tm: '10:42 PM' },
+      { id: '#1044', pick: 'SMALL', st: 'WIN', tm: '10:41 PM' }
     ];
 
-    function toggleCard() {
-      document.getElementById('cardFrame').classList.toggle('hidden');
+    function togglePanel() {
+      document.getElementById('panelWrap').classList.toggle('hidden');
     }
 
-    function unlockCard() {
-      const val = document.getElementById('passInput').value.trim();
-      const err = document.getElementById('errBox');
-      if (val !== PASS_CODE) {
-        err.innerText = 'WRONG PASSWORD!';
+    function activatePanel() {
+      const k = document.getElementById('keyInput').value.trim();
+      const err = document.getElementById('errNote');
+      if (k !== ACCESS_KEY) {
+        err.innerText = 'Invalid Access Key';
         return;
       }
       err.innerText = '';
-      localStorage.setItem('vip_unlocked_v2', '1');
+      localStorage.setItem('st_panel_active', '1');
       document.getElementById('lockScreen').classList.add('hidden');
-      document.getElementById('signalScreen').classList.remove('hidden');
-      lastStep = -1;
-      autoLoop();
+      document.getElementById('mainScreen').classList.remove('hidden');
+      lastTickStep = -1;
+      tickEngine();
     }
 
-    function lockCard() {
-      localStorage.removeItem('vip_unlocked_v2');
-      document.getElementById('passInput').value = '';
-      document.getElementById('signalScreen').classList.add('hidden');
+    function lockPanel() {
+      localStorage.removeItem('st_panel_active');
+      document.getElementById('keyInput').value = '';
+      document.getElementById('mainScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.remove('hidden');
     }
 
-    function fmt4(n) {
-      return String(n % 10000).padStart(4, '0');
+    function nowTimeStr() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    function calcFromPeriod(p) {
-      const num = (p * 7 + 3) % 10;
-      const pick = num >= 5 ? 'BIG' : 'SMALL';
-      const conf = 85 + ((p * 3) % 12);
-      return { pick, num, conf };
+    function buildSignal(numSeed) {
+      const nextNum = (numSeed * 7 + 3) % 10;
+      const pick = nextNum >= 5 ? 'BIG' : 'SMALL';
+      const conf = 86 + ((numSeed * 3) % 11);
+      return { pick, nextNum, conf };
     }
 
     function renderHistory() {
-      const box = document.getElementById('histBox');
+      const box = document.getElementById('histList');
       box.innerHTML = '';
-      historyArr.slice(0, 4).forEach(item => {
+      rows.slice(0, 4).forEach(r => {
         const div = document.createElement('div');
-        div.className = 'h-line';
-        const col = item.pick === 'BIG' ? '#38bdf8' : '#f472b6';
+        div.className = 'h-item';
+        const col = r.pick === 'BIG' ? '#38bdf8' : '#f472b6';
         div.innerHTML = `
-          <span style="color:#cbd5e1;">${item.p}</span>
-          <span style="color:${col};">${item.pick}</span>
-          <span style="color:#4ade80;">${item.st}</span>
+          <span style="color:#94a3b8;">${r.id}</span>
+          <span style="color:${col};">${r.pick}</span>
+          <span style="color:#4ade80;">✔ ${r.st}</span>
+          <span style="color:#64748b;">${r.tm}</span>
         `;
         box.appendChild(div);
       });
     }
 
-    function updateSignal(pNum) {
-      const info = calcFromPeriod(pNum);
-      document.getElementById('periodOut').innerText = fmt4(pNum);
+    function applySignal(seed) {
+      const s = buildSignal(seed);
+      const sEl = document.getElementById('sigVal');
+      sEl.innerText = s.pick;
+      sEl.className = s.pick === 'BIG' ? 'sig-val' : 'sig-val small';
 
-      const cEl = document.getElementById('choiceOut');
-      cEl.innerText = info.pick;
-      cEl.className = info.pick === 'BIG' ? 'choice-text' : 'choice-text small';
-
-      document.getElementById('numOut').innerText = `NUM : ${info.num}`;
-      document.getElementById('confOut').innerText = `${info.conf}%`;
-      document.getElementById('confFill').style.width = `${info.conf}%`;
+      document.getElementById('numVal').innerText = String(s.nextNum);
+      document.getElementById('confVal').innerText = `${s.conf}%`;
+      document.getElementById('confFill').style.width = `${s.conf}%`;
     }
 
-    function autoLoop() {
-      const nowSec = Math.floor(Date.now() / 1000);
-      const elapsed = Math.max(0, nowSec - startEpochSec);
-      const step = Math.floor(elapsed / CYCLE_SECONDS);
-      const rem = CYCLE_SECONDS - (elapsed % CYCLE_SECONDS);
+    function tickEngine() {
+      const now = Math.floor(Date.now() / 1000);
+      const elapsed = Math.max(0, now - startSec);
+      const step = Math.floor(elapsed / CYCLE_SEC);
+      const rem = CYCLE_SEC - (elapsed % CYCLE_SEC);
 
-      const secEl = document.getElementById('secOut');
+      const secEl = document.getElementById('secLeft');
       if (secEl) secEl.innerText = `${rem}s`;
 
-      if (step !== lastStep) {
-        if (lastStep !== -1) {
-          const prevP = basePeriod + lastStep;
-          const prevInfo = calcFromPeriod(prevP);
-          historyArr.unshift({ p: fmt4(prevP), pick: prevInfo.pick, st: 'WIN' });
-          if (historyArr.length > 6) historyArr.pop();
+      if (step !== lastTickStep) {
+        if (lastTickStep !== -1) {
+          const prevSeed = serialId + lastTickStep;
+          const prevSig = buildSignal(prevSeed);
+          rows.unshift({
+            id: `#${prevSeed}`,
+            pick: prevSig.pick,
+            st: 'WIN',
+            tm: nowTimeStr()
+          });
+          if (rows.length > 6) rows.pop();
         }
-        lastStep = step;
-        const activeP = basePeriod + step;
-        updateSignal(activeP);
+        lastTickStep = step;
+        applySignal(serialId + step);
         renderHistory();
       }
     }
 
-    // Ultra-smooth RAF drag helper using translate3d
-    function enableSmoothDrag(dragEl, handleEl, onTap) {
-      let active = false;
-      let moved = false;
+    function enableFastDrag(el, handle, onTap) {
+      let dragging = false, moved = false;
       let startX = 0, startY = 0;
-      let curX = 0, curY = 0;
-      let nextX = 0, nextY = 0;
-      let rafId = null;
+      let x = 0, y = 0, targetX = 0, targetY = 0;
+      let frame = null;
 
-      function applyPos() {
-        const maxX = Math.max(6, window.innerWidth - dragEl.offsetWidth - 6);
-        const maxY = Math.max(6, window.innerHeight - dragEl.offsetHeight - 6);
-        curX = Math.max(6, Math.min(maxX, nextX));
-        curY = Math.max(6, Math.min(maxY, nextY));
-        dragEl.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-        rafId = null;
+      function updateTransform() {
+        const maxX = Math.max(6, window.innerWidth - el.offsetWidth - 6);
+        const maxY = Math.max(6, window.innerHeight - el.offsetHeight - 6);
+        x = Math.max(6, Math.min(maxX, targetX));
+        y = Math.max(6, Math.min(maxY, targetY));
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        frame = null;
       }
 
-      dragEl.setPosition = function(x, y) {
-        nextX = x;
-        nextY = y;
-        applyPos();
+      el.setPos = function(nx, ny) {
+        targetX = nx;
+        targetY = ny;
+        updateTransform();
       };
 
-      function down(e) {
+      function onDown(e) {
         if (e.target.closest('button')) return;
         const pt = e.touches ? e.touches[0] : e;
-        active = true;
+        dragging = true;
         moved = false;
-        startX = pt.clientX - curX;
-        startY = pt.clientY - curY;
+        startX = pt.clientX - x;
+        startY = pt.clientY - y;
       }
 
-      function move(e) {
-        if (!active) return;
+      function onMove(e) {
+        if (!dragging) return;
         const pt = e.touches ? e.touches[0] : e;
-        const tx = pt.clientX - startX;
-        const ty = pt.clientY - startY;
-        if (Math.abs(tx - curX) > 3 || Math.abs(ty - curY) > 3) {
-          moved = true;
-        }
-        nextX = tx;
-        nextY = ty;
-        if (!rafId) {
-          rafId = requestAnimationFrame(applyPos);
-        }
+        const nx = pt.clientX - startX;
+        const ny = pt.clientY - startY;
+        if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) moved = true;
+        targetX = nx;
+        targetY = ny;
+        if (!frame) frame = requestAnimationFrame(updateTransform);
       }
 
-      function up() {
-        if (!active) return;
-        active = false;
-        if (!moved && typeof onTap === 'function') {
-          onTap();
-        }
+      function onUp() {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved && typeof onTap === 'function') onTap();
       }
 
-      handleEl.addEventListener('mousedown', down);
-      document.addEventListener('mousemove', move);
-      document.addEventListener('mouseup', up);
+      handle.addEventListener('mousedown', onDown);
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
 
-      handleEl.addEventListener('touchstart', down, { passive: true });
-      document.addEventListener('touchmove', move, { passive: true });
-      document.addEventListener('touchend', up);
+      handle.addEventListener('touchstart', onDown, { passive: true });
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchend', onUp);
     }
 
-    (function boot() {
-      const bubble = document.getElementById('bubble');
-      const card = document.getElementById('cardFrame');
-      const head = document.getElementById('cardHead');
+    (function start() {
+      const logo = document.getElementById('floatLogo');
+      const panel = document.getElementById('panelWrap');
+      const head = document.getElementById('panelDragHead');
 
-      enableSmoothDrag(bubble, bubble, toggleCard);
-      enableSmoothDrag(card, head, null);
+      enableFastDrag(logo, logo, togglePanel);
+      enableFastDrag(panel, head, null);
 
-      bubble.setPosition(14, 70);
-      const initCardX = Math.max(12, (window.innerWidth - card.offsetWidth) / 2);
-      const initCardY = Math.max(12, (window.innerHeight - card.offsetHeight) / 2);
-      card.setPosition(initCardX, initCardY);
+      logo.setPos(14, 72);
+      panel.setPos(
+        Math.max(12, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(12, (window.innerHeight - panel.offsetHeight) / 2)
+      );
 
-      if (localStorage.getItem('vip_unlocked_v2') === '1') {
+      if (localStorage.getItem('st_panel_active') === '1') {
         document.getElementById('lockScreen').classList.add('hidden');
-        document.getElementById('signalScreen').classList.remove('hidden');
+        document.getElementById('mainScreen').classList.remove('hidden');
       }
 
-      autoLoop();
-      setInterval(autoLoop, 1000);
+      tickEngine();
+      setInterval(tickEngine, 1000);
     })();
   </script>
 </body>
