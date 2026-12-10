@@ -2,160 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>VIP AI Signal Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIP AI Signal Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --bg-card: rgba(9, 12, 26, 0.96);
-      --bg-box: rgba(18, 24, 52, 0.92);
-      --neon-cyan: #22d3ee;
-      --neon-purple: #a855f7;
-      --neon-pink: #ec4899;
-      --neon-green: #22c55e;
-      --text-main: #f8fafc;
-      --text-dim: #94a3b8;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.2), transparent 42%),
-        radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.16), transparent 45%),
-        #0b0e18;
+    html, body {
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.24), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.2), transparent 45%),
+        #070a14;
     }
 
-    /* Draggable Floating Avatar Bubble */
-    .avatar-bubble {
+    @keyframes neonShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.65)); }
+      50% { filter: drop-shadow(0 0 22px rgba(236, 72, 153, 0.8)); }
+    }
+
+    /* Fast Draggable Bubble */
+    .bubble {
       position: fixed;
-      left: 16px;
-      top: 90px;
-      width: 60px;
-      height: 60px;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan), var(--neon-pink));
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
-      cursor: grab;
-      z-index: 200;
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #f59e0b);
+      background-size: 300% 300%;
+      animation: neonShift 4s ease infinite, pulseGlow 2.4s ease-in-out infinite;
+      z-index: 300;
       touch-action: none;
       user-select: none;
+      will-change: transform;
     }
 
-    .avatar-bubble:active {
-      cursor: grabbing;
-    }
-
-    .avatar-inner {
+    .bubble-core {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #130b24;
+      background: #0d1226;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
       pointer-events: none;
     }
 
-    .avatar-inner img {
+    .bubble-core img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Draggable Floating Panel */
-    .panel-outer {
+    .fallback-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #1e1b4b, #311042);
+      z-index: 1;
+    }
+
+    /* Fast Draggable Glowing Neon Card */
+    .card-frame {
       position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: calc(100% - 30px);
-      max-width: 315px;
-      border-radius: 18px;
-      padding: 2px;
-      background: linear-gradient(145deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 26px rgba(168, 85, 247, 0.28);
-      z-index: 150;
+      left: 0;
+      top: 0;
+      width: min(320px, calc(100vw - 24px));
+      border-radius: 20px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22c55e, #22d3ee);
+      background-size: 300% 300%;
+      animation: neonShift 5s ease infinite;
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.45), 0 18px 45px rgba(0, 0, 0, 0.8);
+      z-index: 200;
       user-select: none;
+      will-change: transform;
     }
 
-    .panel-inner {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 14px;
-      color: var(--text-main);
+    .card-body {
+      background: rgba(8, 12, 26, 0.96);
+      border-radius: 18px;
+      padding: 13px;
+      color: #f8fafc;
     }
 
-    /* Draggable Header */
-    .panel-head {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding-bottom: 9px;
-      margin-bottom: 11px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      cursor: grab;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       touch-action: none;
+      cursor: grab;
     }
 
-    .panel-head:active {
+    .card-head:active {
       cursor: grabbing;
     }
 
-    .head-left {
+    .head-user {
       display: flex;
       align-items: center;
       gap: 8px;
       pointer-events: none;
     }
 
-    .head-mini-pic {
-      width: 28px;
-      height: 28px;
+    .mini-avatar {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       overflow: hidden;
-      border: 1.5px solid var(--neon-purple);
+      border: 2px solid #22d3ee;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+      position: relative;
+      background: #141b36;
       flex-shrink: 0;
     }
 
-    .head-mini-pic img {
+    .mini-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      position: relative;
+      z-index: 2;
     }
 
-    .panel-name {
+    .mini-fb {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: #22d3ee;
+      z-index: 1;
+    }
+
+    .card-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: #fff;
-      text-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
     }
 
-    .hide-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #cbd5e1;
+    .btn-hide {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 8px;
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
     }
 
@@ -163,20 +195,20 @@
       display: none !important;
     }
 
-    /* Password Screen */
-    .lock-wrap {
+    /* Lock View */
+    .lock-box {
       display: flex;
       flex-direction: column;
       gap: 9px;
       padding: 4px 0;
     }
 
-    .pass-field {
+    .pass-in {
       width: 100%;
       padding: 11px 12px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(168, 85, 247, 0.55);
-      background: var(--bg-box);
+      border-radius: 11px;
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      background: #101730;
       color: #fff;
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
@@ -185,135 +217,150 @@
       outline: none;
     }
 
-    .pass-field:focus {
-      border-color: var(--neon-cyan);
-    }
-
-    .btn-act {
+    .btn-go {
       width: 100%;
       padding: 11px;
       border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #10b981, #22d3ee);
-      color: #03151a;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+      color: #fff;
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 1px;
       cursor: pointer;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
     }
 
-    .err-txt {
+    .err-msg {
       color: #f87171;
       font-size: 11px;
       text-align: center;
       min-height: 14px;
-      font-weight: 600;
-    }
-
-    /* Active Signal Dashboard inside Mini Panel */
-    .period-bar {
-      background: var(--bg-box);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      border-radius: 9px;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-      font-family: 'Orbitron', sans-serif;
-    }
-
-    .period-bar span {
-      font-size: 10px;
-      color: var(--text-dim);
       font-weight: 700;
     }
 
-    .period-bar strong {
-      font-size: 12px;
-      color: var(--neon-cyan);
-      letter-spacing: 1px;
+    /* Period & Auto 30s Timer Row */
+    .top-meta {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 7px;
+      margin-bottom: 9px;
     }
 
-    .big-signal-box {
-      background: var(--bg-box);
-      border: 1px solid rgba(34, 211, 238, 0.38);
-      box-shadow: inset 0 0 16px rgba(34, 211, 238, 0.14);
-      border-radius: 11px;
+    .meta-box {
+      background: #101730;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .meta-box small {
+      display: block;
+      font-size: 9px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .meta-box strong {
+      font-size: 12px;
+      color: #22d3ee;
+      letter-spacing: 0.8px;
+    }
+
+    .timer-box {
+      background: #101730;
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .timer-box small {
+      display: block;
+      font-size: 9px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .timer-box strong {
+      font-size: 13px;
+      color: #4ade80;
+    }
+
+    /* Big / Small Box */
+    .choice-box {
+      background: linear-gradient(145deg, rgba(18, 26, 54, 0.95), rgba(11, 16, 36, 0.98));
+      border: 1.5px solid rgba(34, 211, 238, 0.5);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2), inset 0 0 14px rgba(168, 85, 247, 0.16);
+      border-radius: 12px;
       padding: 12px 8px;
       text-align: center;
       margin-bottom: 8px;
     }
 
-    .sig-main-word {
+    .choice-text {
       font-family: 'Orbitron', sans-serif;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 900;
-      letter-spacing: 1.8px;
+      letter-spacing: 2px;
       color: #38bdf8;
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
     }
 
-    .sig-main-word.small {
+    .choice-text.small {
       color: #f472b6;
-      text-shadow: 0 0 14px rgba(244, 114, 182, 0.6);
+      text-shadow: 0 0 16px rgba(244, 114, 182, 0.75);
     }
 
-    .num-strip {
-      background: var(--bg-box);
-      border: 1px solid rgba(236, 72, 153, 0.38);
+    .num-card {
+      background: #101730;
+      border: 1px solid rgba(236, 72, 153, 0.45);
       border-radius: 10px;
       padding: 8px;
       text-align: center;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 800;
-      color: #f43f5e;
+      color: #fb7185;
       letter-spacing: 1px;
     }
 
-    .conf-line {
+    .conf-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-family: 'Orbitron', sans-serif;
       font-size: 10px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .conf-line span {
-      color: var(--text-dim);
-    }
-
-    .conf-line strong {
-      color: var(--neon-green);
-      font-size: 12px;
-    }
+    .conf-head span { color: #94a3b8; }
+    .conf-head strong { color: #4ade80; font-size: 11.5px; }
 
     .conf-track {
       width: 100%;
       height: 7px;
-      background: #0d1226;
+      background: #090d1b;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.15);
     }
 
-    .conf-bar-fill {
+    .conf-fill {
       height: 100%;
-      width: 94%;
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-green));
+      width: 93%;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #22c55e);
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
-    .hist-title {
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.3));
-      border: 1px solid rgba(168, 85, 247, 0.4);
+    .hist-hdr {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.25), rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.25));
+      border: 1px solid rgba(168, 85, 247, 0.45);
       border-radius: 8px;
       padding: 6px;
       text-align: center;
@@ -324,287 +371,296 @@
       margin-bottom: 6px;
     }
 
-    .hist-rows {
+    .hist-box {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
-    .h-row {
-      background: rgba(13, 18, 38, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+    .h-line {
+      background: #0d1328;
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 7px;
       padding: 5px 8px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
       font-family: 'Orbitron', sans-serif;
       font-size: 10px;
       font-weight: 700;
     }
 
-    .ctrl-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .btn-sub {
-      padding: 8px 6px;
+    .btn-lock-small {
+      width: 100%;
+      padding: 7px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.25);
-      background: var(--bg-box);
-      color: #f8fafc;
+      background: #101730;
+      color: #cbd5e1;
       font-family: 'Orbitron', sans-serif;
       font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .btn-sub.next {
-      background: linear-gradient(90deg, #7c3aed, #2563eb);
-      border: none;
-    }
   </style>
 </head>
 <body>
 
-  <!-- Draggable Floating Avatar Logo -->
-  <div class="avatar-bubble" id="avatarBubble" title="Drag or Tap">
-    <div class="avatar-inner">
-      <img src="./avatar.jpg" alt="VIP Logo" onerror="this.style.display='none'" />
+  <!-- Floating Avatar Bubble -->
+  <div class="bubble" id="bubble">
+    <div class="bubble-core">
+      <div class="fallback-badge">AI</div>
+      <img src="./avatar.jpg" alt="Avatar" onload="this.style.opacity=1" onerror="this.remove()" />
     </div>
   </div>
 
-  <!-- Draggable Mini Signal Panel -->
-  <div class="panel-outer" id="panelOuter">
-    <div class="panel-inner">
+  <!-- Floating Glowing Signal Card -->
+  <div class="card-frame" id="cardFrame">
+    <div class="card-body">
 
-      <!-- Drag Handle Header -->
-      <div class="panel-head" id="panelDragHead">
-        <div class="head-left">
-          <div class="head-mini-pic">
-            <img src="./avatar.jpg" alt="Icon" onerror="this.style.display='none'" />
+      <div class="card-head" id="cardHead">
+        <div class="head-user">
+          <div class="mini-avatar">
+            <div class="mini-fb">AI</div>
+            <img src="./avatar.jpg" alt="Mini" onerror="this.remove()" />
           </div>
-          <div class="panel-name">VIP AI SIGNAL</div>
+          <div class="card-title">VIP AI SIGNAL</div>
         </div>
-        <button class="hide-btn" onclick="togglePanel()">HIDE</button>
+        <button class="btn-hide" onclick="toggleCard()">HIDE</button>
       </div>
 
       <!-- Password Screen -->
-      <div id="lockView" class="lock-wrap">
-        <input type="password" id="passField" class="pass-field" placeholder="ENTER PASSWORD" />
-        <button class="btn-act" onclick="checkAndUnlock()">ACTIVATE</button>
-        <div class="err-txt" id="errText"></div>
+      <div id="lockScreen" class="lock-box">
+        <input type="password" id="passInput" class="pass-in" placeholder="ENTER PASSWORD" />
+        <button class="btn-go" onclick="unlockCard()">ACTIVATE</button>
+        <div class="err-msg" id="errBox"></div>
       </div>
 
-      <!-- Activated Signal Screen -->
-      <div id="activeView" class="hidden">
-        <div class="period-bar">
-          <span>PERIOD (N+1)</span>
-          <strong id="periodVal">0529</strong>
+      <!-- Auto 30s Signal Screen -->
+      <div id="signalScreen" class="hidden">
+        <div class="top-meta">
+          <div class="meta-box">
+            <small>PERIOD (N+1)</small>
+            <strong id="periodOut">0533</strong>
+          </div>
+          <div class="timer-box">
+            <small>AUTO 30S</small>
+            <strong id="secOut">30s</strong>
+          </div>
         </div>
 
-        <div class="big-signal-box">
-          <div class="sig-main-word" id="sigWord">BIG</div>
+        <div class="choice-box">
+          <div class="choice-text" id="choiceOut">BIG</div>
         </div>
 
-        <div class="num-strip" id="numVal">NUM : 6</div>
+        <div class="num-card" id="numOut">NUM : 7</div>
 
-        <div class="conf-line">
+        <div class="conf-head">
           <span>CONFIDENCE</span>
-          <strong id="confVal">94%</strong>
+          <strong id="confOut">93%</strong>
         </div>
         <div class="conf-track">
-          <div class="conf-bar-fill" id="confFill"></div>
+          <div class="conf-fill" id="confFill"></div>
         </div>
 
-        <div class="hist-title">LIVE HISTORY</div>
-        <div class="hist-rows" id="histRows"></div>
+        <div class="hist-hdr">LIVE HISTORY</div>
+        <div class="hist-box" id="histBox"></div>
 
-        <div class="ctrl-btns">
-          <button class="btn-sub next" onclick="nextRound()">NEXT (N+1)</button>
-          <button class="btn-sub" onclick="lockBack()">LOCK</button>
-        </div>
+        <button class="btn-lock-small" onclick="lockCard()">LOCK PANEL</button>
       </div>
 
     </div>
   </div>
 
   <script>
-    const PANEL_PASS = '1234';
-    let periodNum = 529;
-    let historyItems = [
-      { p: '0528', pick: 'BIG', st: 'WIN' },
-      { p: '0527', pick: 'SMALL', st: 'WIN' },
-      { p: '0526', pick: 'BIG', st: 'WIN' },
-      { p: '0525', pick: 'SMALL', st: 'WIN' },
-      { p: '0524', pick: 'SMALL', st: 'WIN' }
+    const PASS_CODE = '1234';
+    const CYCLE_SECONDS = 30;
+
+    // Anchor auto 30s cycle to current time
+    const startEpochSec = Math.floor(Date.now() / 1000);
+    let basePeriod = 533;
+    let lastStep = -1;
+    let historyArr = [
+      { p: '0532', pick: 'BIG', st: 'WIN' },
+      { p: '0531', pick: 'SMALL', st: 'WIN' },
+      { p: '0530', pick: 'SMALL', st: 'WIN' },
+      { p: '0529', pick: 'BIG', st: 'WIN' }
     ];
 
-    function togglePanel() {
-      document.getElementById('panelOuter').classList.toggle('hidden');
+    function toggleCard() {
+      document.getElementById('cardFrame').classList.toggle('hidden');
     }
 
-    function checkAndUnlock() {
-      const input = document.getElementById('passField').value.trim();
-      const err = document.getElementById('errText');
-      if (input !== PANEL_PASS) {
+    function unlockCard() {
+      const val = document.getElementById('passInput').value.trim();
+      const err = document.getElementById('errBox');
+      if (val !== PASS_CODE) {
         err.innerText = 'WRONG PASSWORD!';
         return;
       }
       err.innerText = '';
-      localStorage.setItem('vip_panel_open', '1');
-      document.getElementById('lockView').classList.add('hidden');
-      document.getElementById('activeView').classList.remove('hidden');
-      updateSignalScreen();
+      localStorage.setItem('vip_unlocked_v2', '1');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('signalScreen').classList.remove('hidden');
+      lastStep = -1;
+      autoLoop();
     }
 
-    function lockBack() {
-      localStorage.removeItem('vip_panel_open');
-      document.getElementById('passField').value = '';
-      document.getElementById('activeView').classList.add('hidden');
-      document.getElementById('lockView').classList.remove('hidden');
+    function lockCard() {
+      localStorage.removeItem('vip_unlocked_v2');
+      document.getElementById('passInput').value = '';
+      document.getElementById('signalScreen').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
     }
 
-    function pad4(n) {
+    function fmt4(n) {
       return String(n % 10000).padStart(4, '0');
     }
 
-    function calcSignal(p) {
+    function calcFromPeriod(p) {
       const num = (p * 7 + 3) % 10;
       const pick = num >= 5 ? 'BIG' : 'SMALL';
-      const conf = 84 + ((p * 5) % 13);
+      const conf = 85 + ((p * 3) % 12);
       return { pick, num, conf };
     }
 
-    function updateSignalScreen() {
-      const sig = calcSignal(periodNum);
-      document.getElementById('periodVal').innerText = pad4(periodNum);
-
-      const wordEl = document.getElementById('sigWord');
-      wordEl.innerText = sig.pick;
-      wordEl.className = sig.pick === 'BIG' ? 'sig-main-word' : 'sig-main-word small';
-
-      document.getElementById('numVal').innerText = `NUM : ${sig.num}`;
-      document.getElementById('confVal').innerText = `${sig.conf}%`;
-      document.getElementById('confFill').style.width = `${sig.conf}%`;
-
-      const list = document.getElementById('histRows');
-      list.innerHTML = '';
-      historyItems.slice(0, 5).forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'h-row';
+    function renderHistory() {
+      const box = document.getElementById('histBox');
+      box.innerHTML = '';
+      historyArr.slice(0, 4).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'h-line';
         const col = item.pick === 'BIG' ? '#38bdf8' : '#f472b6';
-        row.innerHTML = `
+        div.innerHTML = `
           <span style="color:#cbd5e1;">${item.p}</span>
           <span style="color:${col};">${item.pick}</span>
-          <span style="color:#22c55e;">${item.st}</span>
+          <span style="color:#4ade80;">${item.st}</span>
         `;
-        list.appendChild(row);
+        box.appendChild(div);
       });
     }
 
-    function nextRound() {
-      const sig = calcSignal(periodNum);
-      historyItems.unshift({ p: pad4(periodNum), pick: sig.pick, st: 'WIN' });
-      if (historyItems.length > 7) historyItems.pop();
-      periodNum += 1;
-      updateSignalScreen();
+    function updateSignal(pNum) {
+      const info = calcFromPeriod(pNum);
+      document.getElementById('periodOut').innerText = fmt4(pNum);
+
+      const cEl = document.getElementById('choiceOut');
+      cEl.innerText = info.pick;
+      cEl.className = info.pick === 'BIG' ? 'choice-text' : 'choice-text small';
+
+      document.getElementById('numOut').innerText = `NUM : ${info.num}`;
+      document.getElementById('confOut').innerText = `${info.conf}%`;
+      document.getElementById('confFill').style.width = `${info.conf}%`;
     }
 
-    // Smooth Touch & Mouse Drag for Avatar Bubble
-    (function makeBubbleDraggable() {
-      const el = document.getElementById('avatarBubble');
-      let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    function autoLoop() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const elapsed = Math.max(0, nowSec - startEpochSec);
+      const step = Math.floor(elapsed / CYCLE_SECONDS);
+      const rem = CYCLE_SECONDS - (elapsed % CYCLE_SECONDS);
 
-      function start(e) {
-        const pt = e.touches ? e.touches[0] : e;
-        dragging = true;
-        moved = false;
-        sx = pt.clientX;
-        sy = pt.clientY;
-        const r = el.getBoundingClientRect();
-        ox = r.left;
-        oy = r.top;
+      const secEl = document.getElementById('secOut');
+      if (secEl) secEl.innerText = `${rem}s`;
+
+      if (step !== lastStep) {
+        if (lastStep !== -1) {
+          const prevP = basePeriod + lastStep;
+          const prevInfo = calcFromPeriod(prevP);
+          historyArr.unshift({ p: fmt4(prevP), pick: prevInfo.pick, st: 'WIN' });
+          if (historyArr.length > 6) historyArr.pop();
+        }
+        lastStep = step;
+        const activeP = basePeriod + step;
+        updateSignal(activeP);
+        renderHistory();
+      }
+    }
+
+    // Ultra-smooth RAF drag helper using translate3d
+    function enableSmoothDrag(dragEl, handleEl, onTap) {
+      let active = false;
+      let moved = false;
+      let startX = 0, startY = 0;
+      let curX = 0, curY = 0;
+      let nextX = 0, nextY = 0;
+      let rafId = null;
+
+      function applyPos() {
+        const maxX = Math.max(6, window.innerWidth - dragEl.offsetWidth - 6);
+        const maxY = Math.max(6, window.innerHeight - dragEl.offsetHeight - 6);
+        curX = Math.max(6, Math.min(maxX, nextX));
+        curY = Math.max(6, Math.min(maxY, nextY));
+        dragEl.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+        rafId = null;
       }
 
-      function move(e) {
-        if (!dragging) return;
-        const pt = e.touches ? e.touches[0] : e;
-        const dx = pt.clientX - sx;
-        const dy = pt.clientY - sy;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-        const maxX = window.innerWidth - el.offsetWidth - 6;
-        const maxY = window.innerHeight - el.offsetHeight - 6;
-        el.style.left = Math.max(6, Math.min(maxX, ox + dx)) + 'px';
-        el.style.top = Math.max(6, Math.min(maxY, oy + dy)) + 'px';
-      }
+      dragEl.setPosition = function(x, y) {
+        nextX = x;
+        nextY = y;
+        applyPos();
+      };
 
-      function end() {
-        if (!dragging) return;
-        dragging = false;
-        if (!moved) togglePanel();
-      }
-
-      el.addEventListener('mousedown', start);
-      window.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      el.addEventListener('touchstart', start, { passive: true });
-      window.addEventListener('touchmove', move, { passive: true });
-      window.addEventListener('touchend', end);
-    })();
-
-    // Smooth Touch & Mouse Drag for Panel Header
-    (function makePanelDraggable() {
-      const box = document.getElementById('panelOuter');
-      const head = document.getElementById('panelDragHead');
-      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
-
-      function start(e) {
+      function down(e) {
         if (e.target.closest('button')) return;
         const pt = e.touches ? e.touches[0] : e;
-        dragging = true;
-        sx = pt.clientX;
-        sy = pt.clientY;
-        const r = box.getBoundingClientRect();
-        box.style.transform = 'none';
-        ox = r.left;
-        oy = r.top;
-        box.style.left = ox + 'px';
-        box.style.top = oy + 'px';
+        active = true;
+        moved = false;
+        startX = pt.clientX - curX;
+        startY = pt.clientY - curY;
       }
 
       function move(e) {
-        if (!dragging) return;
+        if (!active) return;
         const pt = e.touches ? e.touches[0] : e;
-        const dx = pt.clientX - sx;
-        const dy = pt.clientY - sy;
-        const maxX = window.innerWidth - box.offsetWidth - 6;
-        const maxY = window.innerHeight - box.offsetHeight - 6;
-        box.style.left = Math.max(6, Math.min(maxX, ox + dx)) + 'px';
-        box.style.top = Math.max(6, Math.min(maxY, oy + dy)) + 'px';
+        const tx = pt.clientX - startX;
+        const ty = pt.clientY - startY;
+        if (Math.abs(tx - curX) > 3 || Math.abs(ty - curY) > 3) {
+          moved = true;
+        }
+        nextX = tx;
+        nextY = ty;
+        if (!rafId) {
+          rafId = requestAnimationFrame(applyPos);
+        }
       }
 
-      function end() {
-        dragging = false;
+      function up() {
+        if (!active) return;
+        active = false;
+        if (!moved && typeof onTap === 'function') {
+          onTap();
+        }
       }
 
-      head.addEventListener('mousedown', start);
-      window.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      head.addEventListener('touchstart', start, { passive: true });
-      window.addEventListener('touchmove', move, { passive: true });
-      window.addEventListener('touchend', end);
-    })();
+      handleEl.addEventListener('mousedown', down);
+      document.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', up);
 
-    (function init() {
-      if (localStorage.getItem('vip_panel_open') === '1') {
-        document.getElementById('lockView').classList.add('hidden');
-        document.getElementById('activeView').classList.remove('hidden');
+      handleEl.addEventListener('touchstart', down, { passive: true });
+      document.addEventListener('touchmove', move, { passive: true });
+      document.addEventListener('touchend', up);
+    }
+
+    (function boot() {
+      const bubble = document.getElementById('bubble');
+      const card = document.getElementById('cardFrame');
+      const head = document.getElementById('cardHead');
+
+      enableSmoothDrag(bubble, bubble, toggleCard);
+      enableSmoothDrag(card, head, null);
+
+      bubble.setPosition(14, 70);
+      const initCardX = Math.max(12, (window.innerWidth - card.offsetWidth) / 2);
+      const initCardY = Math.max(12, (window.innerHeight - card.offsetHeight) / 2);
+      card.setPosition(initCardX, initCardY);
+
+      if (localStorage.getItem('vip_unlocked_v2') === '1') {
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('signalScreen').classList.remove('hidden');
       }
-      updateSignalScreen();
+
+      autoLoop();
+      setInterval(autoLoop, 1000);
     })();
   </script>
 </body>
