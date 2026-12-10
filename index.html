@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST Team — Full Neon Signal</title>
+  <title>ST TEAM • V1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,39 +21,65 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 18%, rgba(34, 211, 238, 0.24), transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(236, 72, 153, 0.26), transparent 45%),
-        #040611;
+      background: #03050c;
     }
 
-    @keyframes neonSweep {
+    /* Live Hacking Matrix Canvas */
+    #hackBg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cyber-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.18), transparent 45%),
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes rgbShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes neonPulse {
+    @keyframes fullGlow {
       0%, 100% {
-        box-shadow: 0 0 18px rgba(34, 211, 238, 0.65), 0 0 32px rgba(236, 72, 153, 0.45);
+        box-shadow: 0 0 20px rgba(34, 211, 238, 0.72), 0 0 36px rgba(236, 72, 153, 0.52);
       }
       50% {
-        box-shadow: 0 0 26px rgba(236, 72, 153, 0.75), 0 0 40px rgba(34, 211, 238, 0.65);
+        box-shadow: 0 0 28px rgba(236, 72, 153, 0.85), 0 0 44px rgba(168, 85, 247, 0.72);
       }
     }
 
-    /* Full Lighting Floating ST Bubble */
+    @keyframes textLight {
+      0% { filter: hue-rotate(0deg) drop-shadow(0 0 9px rgba(34, 211, 238, 0.85)); }
+      50% { filter: hue-rotate(90deg) drop-shadow(0 0 15px rgba(236, 72, 153, 0.9)); }
+      100% { filter: hue-rotate(180deg) drop-shadow(0 0 9px rgba(74, 222, 128, 0.85)); }
+    }
+
+    /* Professional Floating ST TEAM Bubble */
     .st-bubble {
       position: fixed;
       left: 0;
       top: 0;
-      width: 58px;
-      height: 58px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22d3ee);
-      background-size: 300% 300%;
-      animation: neonSweep 3.5s linear infinite, neonPulse 2.5s ease-in-out infinite;
+      padding: 3px;
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #facc15, #22d3ee);
+      background-size: 320% 320%;
+      animation: rgbShift 3s linear infinite, fullGlow 2.4s ease-in-out infinite;
       z-index: 300;
       touch-action: none;
       user-select: none;
@@ -64,7 +90,7 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #1e1642, #070a18 75%);
+      background: radial-gradient(circle at 30% 25%, #241652, #050814 78%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -73,32 +99,34 @@
     }
 
     .st-logo-svg {
-      width: 86%;
-      height: 86%;
+      width: 92%;
+      height: 92%;
       display: block;
+      animation: textLight 3.2s linear infinite;
     }
 
-    /* Compact Full-Lighting Neon Card */
+    /* Compact Full-Lighting Card */
     .st-panel {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(292px, calc(100vw - 22px));
-      border-radius: 19px;
+      width: min(296px, calc(100vw - 20px));
+      border-radius: 20px;
       padding: 2.5px;
-      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22d3ee);
-      background-size: 300% 300%;
-      animation: neonSweep 4s linear infinite, neonPulse 3s ease-in-out infinite;
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22c55e, #22d3ee);
+      background-size: 320% 320%;
+      animation: rgbShift 4s linear infinite, fullGlow 2.8s ease-in-out infinite;
       z-index: 200;
       user-select: none;
       will-change: transform;
     }
 
     .st-panel-body {
-      background: #060916;
-      border-radius: 17px;
+      background: rgba(6, 9, 22, 0.95);
+      border-radius: 18px;
       padding: 11px;
       color: #f8fafc;
+      backdrop-filter: blur(8px);
     }
 
     .st-head {
@@ -108,7 +136,7 @@
       gap: 6px;
       padding-bottom: 8px;
       margin-bottom: 9px;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+      border-bottom: 1px solid rgba(232, 121, 249, 0.38);
       cursor: grab;
       touch-action: none;
     }
@@ -125,27 +153,57 @@
     }
 
     .st-mini-logo {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #241952, #070a18 75%);
-      border: 1.5px solid #e879f9;
-      box-shadow: 0 0 12px rgba(232, 121, 249, 0.65);
+      padding: 2px;
+      background: linear-gradient(135deg, #22d3ee, #ec4899, #facc15);
+      background-size: 260% 260%;
+      animation: rgbShift 3s linear infinite;
+      box-shadow: 0 0 14px rgba(232, 121, 249, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .st-mini-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #060916;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .st-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .st-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.7px;
-      background: linear-gradient(90deg, #38bdf8, #e879f9);
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #22d3ee, #e879f9, #facc15);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 8px rgba(232, 121, 249, 0.45));
+      animation: textLight 3.2s linear infinite;
+    }
+
+    .st-sub-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.35);
+      padding: 1px 5px;
+      border-radius: 5px;
     }
 
     .st-head-right {
@@ -158,17 +216,18 @@
       font-size: 9px;
       font-weight: 800;
       color: #4ade80;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.5);
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
       padding: 2px 7px;
       border-radius: 999px;
     }
 
     .st-hide {
-      background: rgba(236, 72, 153, 0.14);
-      border: 1px solid rgba(236, 72, 153, 0.5);
-      color: #f9a8d4;
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(236, 72, 153, 0.6);
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.35);
+      color: #fbcfe8;
       font-size: 9px;
       font-weight: 800;
       padding: 3px 7px;
@@ -187,22 +246,13 @@
       gap: 8px;
     }
 
-    .st-sub {
-      text-align: center;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: #e879f9;
-      text-shadow: 0 0 10px rgba(232, 121, 249, 0.55);
-    }
-
     .st-key-box {
       display: flex;
       align-items: center;
       gap: 7px;
       background: #0b1126;
-      border: 1.5px solid rgba(34, 211, 238, 0.65);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25), inset 0 0 10px rgba(34, 211, 238, 0.15);
+      border: 1.5px solid rgba(34, 211, 238, 0.72);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.3), inset 0 0 12px rgba(168, 85, 247, 0.18);
       border-radius: 11px;
       padding: 0 10px;
     }
@@ -223,16 +273,15 @@
       border: none;
       border-radius: 11px;
       padding: 10px;
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
-      background-size: 220% 220%;
-      animation: neonSweep 3.5s linear infinite;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899, #22d3ee);
+      background-size: 260% 260%;
+      animation: rgbShift 3s linear infinite, fullGlow 2.5s ease-in-out infinite;
       color: #fff;
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.8px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
     }
 
     .st-err {
@@ -246,24 +295,24 @@
     /* Active Signal Screen */
     .st-top-boxes {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.28fr 0.72fr;
       gap: 7px;
       margin-bottom: 8px;
     }
 
     .st-box-cyan {
-      background: linear-gradient(145deg, #0c1733, #070c1c);
-      border: 1.5px solid rgba(34, 211, 238, 0.68);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.28), inset 0 0 12px rgba(34, 211, 238, 0.16);
+      background: linear-gradient(145deg, #0d1938, #070c1c);
+      border: 1.5px solid rgba(34, 211, 238, 0.75);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), inset 0 0 14px rgba(34, 211, 238, 0.18);
       border-radius: 11px;
       padding: 8px 6px;
       text-align: center;
     }
 
     .st-box-pink {
-      background: linear-gradient(145deg, #1a0d33, #090717);
-      border: 1.5px solid rgba(236, 72, 153, 0.7);
-      box-shadow: 0 0 14px rgba(236, 72, 153, 0.28), inset 0 0 12px rgba(236, 72, 153, 0.16);
+      background: linear-gradient(145deg, #1d0e38, #090717);
+      border: 1.5px solid rgba(236, 72, 153, 0.75);
+      box-shadow: 0 0 16px rgba(236, 72, 153, 0.35), inset 0 0 14px rgba(236, 72, 153, 0.18);
       border-radius: 11px;
       padding: 8px 6px;
       text-align: center;
@@ -282,12 +331,11 @@
       font-size: 18px;
       font-weight: 900;
       color: #4ade80;
-      text-shadow: 0 0 14px rgba(74, 222, 128, 0.75);
+      animation: textLight 2.8s linear infinite;
     }
 
     .st-sig.small {
       color: #f472b6;
-      text-shadow: 0 0 14px rgba(244, 114, 182, 0.75);
     }
 
     .st-num {
@@ -295,13 +343,13 @@
       font-size: 18px;
       font-weight: 900;
       color: #e879f9;
-      text-shadow: 0 0 14px rgba(232, 121, 249, 0.75);
+      text-shadow: 0 0 14px rgba(232, 121, 249, 0.8);
     }
 
     .st-conf {
       background: #0b1126;
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.24);
       border-radius: 11px;
       padding: 7px 9px;
       margin-bottom: 8px;
@@ -319,7 +367,7 @@
     .st-conf-top strong {
       color: #22d3ee;
       font-family: 'Orbitron', sans-serif;
-      text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
     }
 
     .st-bar {
@@ -333,19 +381,18 @@
     .st-bar-fill {
       height: 100%;
       width: 94%;
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #4ade80);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899, #4ade80);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
     .st-hist {
       background: #0b1126;
-      border: 1.5px solid rgba(168, 85, 247, 0.6);
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
+      border: 1.5px solid rgba(168, 85, 247, 0.68);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.28);
       border-radius: 11px;
       padding: 7px;
-      margin-bottom: 8px;
     }
 
     .st-hist-top {
@@ -358,11 +405,16 @@
       padding: 0 2px;
     }
 
-    .st-sec {
+    .st-timer-badge {
       font-family: 'Orbitron', sans-serif;
       font-size: 9.5px;
+      font-weight: 900;
       color: #4ade80;
-      text-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
     .st-rows {
@@ -373,7 +425,8 @@
 
     .st-row {
       background: #060a17;
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      box-shadow: inset 0 0 8px rgba(34, 211, 238, 0.1);
       border-radius: 7px;
       padding: 4px 7px;
       display: flex;
@@ -382,66 +435,55 @@
       font-size: 9.5px;
       font-weight: 800;
     }
-
-    .st-tg {
-      display: block;
-      width: 100%;
-      padding: 8px;
-      border-radius: 10px;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(90deg, #06b6d4, #2563eb, #a855f7);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      box-shadow: 0 0 16px rgba(59, 130, 246, 0.55);
-    }
-
-    .st-lock-btn {
-      width: 100%;
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid rgba(236, 72, 153, 0.35);
-      background: rgba(236, 72, 153, 0.08);
-      color: #cbd5e1;
-      font-size: 9.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
 
-  <!-- Built-in Glowing ST Logo Template -->
+  <!-- Live Hacking Matrix Background -->
+  <canvas id="hackBg"></canvas>
+  <div class="cyber-overlay"></div>
+
+  <!-- Professional ST TEAM Logo Template -->
   <template id="stLogoTpl">
     <svg class="st-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="stGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="stProGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#22d3ee" />
-          <stop offset="50%" stop-color="#c084fc" />
-          <stop offset="100%" stop-color="#ec4899" />
+          <stop offset="50%" stop-color="#e879f9" />
+          <stop offset="100%" stop-color="#facc15" />
         </linearGradient>
       </defs>
-      <path d="M32 28 L39 16 L50 25 L61 16 L68 28 Z" fill="#facc15" />
-      <ellipse cx="50" cy="56" rx="38" ry="18" transform="rotate(-16 50 56)" fill="none" stroke="url(#stGrad)" stroke-width="4" />
-      <text x="50" y="64" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="31" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#stGrad)" stroke-width="1.2">ST</text>
+      <!-- Outer Cyber Ring -->
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#stProGrad)" stroke-width="2" stroke-dasharray="10 5" />
+      <!-- Crown -->
+      <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#facc15" />
+      <!-- Orbit Swoosh -->
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#stProGrad)" stroke-width="3.2" />
+      <!-- ST Text -->
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#stProGrad)" stroke-width="1">ST</text>
+      <!-- TEAM Sub-label -->
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#stProGrad)">TEAM</text>
     </svg>
   </template>
 
-  <!-- Floating Full-Lighting ST Bubble -->
+  <!-- Floating Round ST TEAM Bubble -->
   <div class="st-bubble" id="stBubble">
     <div class="st-bubble-inner" id="bubbleLogoSlot"></div>
   </div>
 
-  <!-- Floating Full-Lighting ST Panel -->
+  <!-- Floating Full-Lighting ST TEAM Card -->
   <div class="st-panel" id="stPanel">
     <div class="st-panel-body">
 
       <div class="st-head" id="stDragHead">
         <div class="st-brand">
-          <div class="st-mini-logo" id="headLogoSlot"></div>
-          <div class="st-title">ST SIGNAL</div>
+          <div class="st-mini-logo">
+            <div class="st-mini-inner" id="headLogoSlot"></div>
+          </div>
+          <div class="st-title-wrap">
+            <div class="st-title">ST TEAM</div>
+            <span class="st-sub-tag">V1</span>
+          </div>
         </div>
         <div class="st-head-right">
           <span class="st-online">● Online</span>
@@ -449,9 +491,8 @@
         </div>
       </div>
 
-      <!-- Password Screen (TUSHAR4T7) -->
+      <!-- Password Screen -->
       <div id="lockView" class="st-lock">
-        <div class="st-sub">ST TEAM • FULL NEON</div>
         <div class="st-key-box">
           <span>🔑</span>
           <input type="password" id="passBox" class="st-key-in" placeholder="Enter Password" />
@@ -486,16 +527,10 @@
         <div class="st-hist">
           <div class="st-hist-top">
             <span>Live Signals History</span>
-            <span class="st-sec" id="secText">30s</span>
+            <span class="st-timer-badge" id="secCountdown">30s</span>
           </div>
           <div class="st-rows" id="histRows"></div>
         </div>
-
-        <a href="https://t.me/your_channel_here" target="_blank" rel="noopener noreferrer" class="st-tg">
-          ✈ Join Telegram Channel
-        </a>
-
-        <button class="st-lock-btn" onclick="lockPanel()">Lock Password</button>
       </div>
 
     </div>
@@ -509,11 +544,49 @@
     let prevStep = -1;
 
     let histData = [
-      { id: '#1047', pick: 'BIG', st: 'WIN', tm: '10:44 PM' },
-      { id: '#1046', pick: 'SMALL', st: 'WIN', tm: '10:43 PM' },
-      { id: '#1045', pick: 'BIG', st: 'WIN', tm: '10:42 PM' },
-      { id: '#1044', pick: 'SMALL', st: 'WIN', tm: '10:41 PM' }
+      { id: '#1047', pick: 'BIG', st: 'WIN', num: '7' },
+      { id: '#1046', pick: 'SMALL', st: 'WIN', num: '2' },
+      { id: '#1045', pick: 'BIG', st: 'WIN', num: '8' },
+      { id: '#1044', pick: 'SMALL', st: 'WIN', num: '1' }
     ];
+
+    /* Live Hacking Matrix Animation */
+    function startHackMatrix() {
+      const canvas = document.getElementById('hackBg');
+      const ctx = canvas.getContext('2d');
+      const chars = '01STTEAM#94%BIGSMALL<>/{}$@';
+      const fontSize = 13;
+      let columns = 0;
+      let drops = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      setInterval(() => {
+        ctx.fillStyle = 'rgba(3, 5, 12, 0.14)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = `700 ${fontSize}px Orbitron, monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          const palette = ['#22d3ee', '#4ade80', '#e879f9', '#38bdf8'];
+          ctx.fillStyle = palette[(i + drops[i]) % palette.length];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.97) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }, 55);
+    }
 
     function mountLogos() {
       const tpl = document.getElementById('stLogoTpl');
@@ -537,22 +610,11 @@
         return;
       }
       err.innerText = '';
-      localStorage.setItem('st_pass_ok', '1');
+      localStorage.setItem('st_v1_unlocked', '1');
       document.getElementById('lockView').classList.add('hidden');
       document.getElementById('signalView').classList.remove('hidden');
       prevStep = -1;
       stepEngine();
-    }
-
-    function lockPanel() {
-      localStorage.removeItem('st_pass_ok');
-      document.getElementById('passBox').value = '';
-      document.getElementById('signalView').classList.add('hidden');
-      document.getElementById('lockView').classList.remove('hidden');
-    }
-
-    function nowClock() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
     function makeSignal(n) {
@@ -573,7 +635,7 @@
           <span style="color:#94a3b8;">${item.id}</span>
           <span style="color:${col};">${item.pick}</span>
           <span style="color:#4ade80;">✔ ${item.st}</span>
-          <span style="color:#64748b;">${item.tm}</span>
+          <span style="color:#facc15;">NUM ${item.num}</span>
         `;
         wrap.appendChild(div);
       });
@@ -596,8 +658,10 @@
       const step = Math.floor(elapsed / CYCLE_SEC);
       const rem = CYCLE_SEC - (elapsed % CYCLE_SEC);
 
-      const secEl = document.getElementById('secText');
-      if (secEl) secEl.innerText = `${rem}s`;
+      const secEl = document.getElementById('secCountdown');
+      if (secEl) {
+        secEl.innerText = `${String(rem).padStart(2, '0')}s`;
+      }
 
       if (step !== prevStep) {
         if (prevStep !== -1) {
@@ -607,7 +671,7 @@
             id: `#${oldNum}`,
             pick: oldSig.pick,
             st: 'WIN',
-            tm: nowClock()
+            num: String(oldSig.nextNum)
           });
           if (histData.length > 6) histData.pop();
         }
@@ -673,6 +737,7 @@
     }
 
     (function init() {
+      startHackMatrix();
       mountLogos();
 
       const bubble = document.getElementById('stBubble');
@@ -684,11 +749,11 @@
 
       bubble.setXY(14, 65);
       panel.setXY(
-        Math.max(11, (window.innerWidth - panel.offsetWidth) / 2),
-        Math.max(11, (window.innerHeight - panel.offsetHeight) / 2)
+        Math.max(10, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(10, (window.innerHeight - panel.offsetHeight) / 2)
       );
 
-      if (localStorage.getItem('st_pass_ok') === '1') {
+      if (localStorage.getItem('st_v1_unlocked') === '1') {
         document.getElementById('lockView').classList.add('hidden');
         document.getElementById('signalView').classList.remove('hidden');
       }
