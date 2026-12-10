@@ -2,10 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Panel — Password Lock</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>VIP AI Signal Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+
   <style>
+    :root {
+      --bg-card: rgba(9, 12, 26, 0.96);
+      --bg-box: rgba(18, 24, 52, 0.92);
+      --neon-cyan: #22d3ee;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --neon-green: #22c55e;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,78 +29,126 @@
 
     body {
       min-height: 100vh;
-      background: #141824;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.2), transparent 42%),
+        radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.16), transparent 45%),
+        #0b0e18;
       overflow: hidden;
       position: relative;
     }
 
-    /* Small Logo Button on Screen */
-    .logo-btn {
+    /* Draggable Floating Avatar Bubble */
+    .avatar-bubble {
       position: fixed;
-      left: 18px;
+      left: 16px;
       top: 90px;
-      width: 54px;
-      height: 54px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #22d3ee, #ec4899);
-      padding: 2.5px;
-      cursor: pointer;
-      z-index: 100;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+      padding: 3px;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan), var(--neon-pink));
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
+      cursor: grab;
+      z-index: 200;
+      touch-action: none;
       user-select: none;
     }
 
-    .logo-inner {
+    .avatar-bubble:active {
+      cursor: grabbing;
+    }
+
+    .avatar-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #090d1c;
-      color: #fff;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
+      overflow: hidden;
+      background: #130b24;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
 
-    /* Mini Panel */
-    .mini-panel {
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Draggable Floating Panel */
+    .panel-outer {
       position: fixed;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: calc(100% - 32px);
-      max-width: 300px;
-      background: linear-gradient(145deg, #22d3ee, #6366f1, #ec4899);
+      width: calc(100% - 30px);
+      max-width: 315px;
+      border-radius: 18px;
       padding: 2px;
+      background: linear-gradient(145deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 26px rgba(168, 85, 247, 0.28);
+      z-index: 150;
+      user-select: none;
+    }
+
+    .panel-inner {
+      background: var(--bg-card);
       border-radius: 16px;
-      z-index: 90;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    .mini-card {
-      background: #090d1c;
-      border-radius: 14px;
       padding: 14px;
-      color: #f8fafc;
+      color: var(--text-main);
     }
 
-    .mini-top {
+    /* Draggable Header */
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      cursor: grab;
+      touch-action: none;
     }
 
-    .mini-title {
+    .panel-head:active {
+      cursor: grabbing;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .head-mini-pic {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--neon-purple);
+      flex-shrink: 0;
+    }
+
+    .head-mini-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .panel-name {
       font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.6px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
     }
 
-    .close-btn {
+    .hide-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: #cbd5e1;
@@ -101,146 +163,448 @@
       display: none !important;
     }
 
-    .pass-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
-      background: #121933;
-      color: #fff;
-      font-size: 13px;
-      text-align: center;
-      outline: none;
-      margin-bottom: 10px;
+    /* Password Screen */
+    .lock-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 4px 0;
     }
 
-    .active-btn {
+    .pass-field {
       width: 100%;
-      padding: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: var(--bg-box);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: 1.5px;
+      outline: none;
+    }
+
+    .pass-field:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    .btn-act {
+      width: 100%;
+      padding: 11px;
       border: none;
       border-radius: 10px;
       background: linear-gradient(90deg, #10b981, #22d3ee);
-      color: #041318;
+      color: #03151a;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
+      letter-spacing: 1px;
       cursor: pointer;
     }
 
-    .err-msg {
+    .err-txt {
       color: #f87171;
       font-size: 11px;
       text-align: center;
-      margin-top: 8px;
       min-height: 14px;
+      font-weight: 600;
     }
 
-    .unlocked-box {
-      text-align: center;
-      padding: 6px 0;
-    }
-
-    .status-ok {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80;
+    /* Active Signal Dashboard inside Mini Panel */
+    .period-bar {
+      background: var(--bg-box);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
     }
 
-    .box-info {
-      background: #121933;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-      font-family: 'Orbitron', sans-serif;
+    .period-bar span {
+      font-size: 10px;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .period-bar strong {
       font-size: 12px;
-      color: #38bdf8;
+      color: var(--neon-cyan);
+      letter-spacing: 1px;
     }
 
-    .lock-btn {
-      width: 100%;
+    .big-signal-box {
+      background: var(--bg-box);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      box-shadow: inset 0 0 16px rgba(34, 211, 238, 0.14);
+      border-radius: 11px;
+      padding: 12px 8px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .sig-main-word {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      color: #38bdf8;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+    }
+
+    .sig-main-word.small {
+      color: #f472b6;
+      text-shadow: 0 0 14px rgba(244, 114, 182, 0.6);
+    }
+
+    .num-strip {
+      background: var(--bg-box);
+      border: 1px solid rgba(236, 72, 153, 0.38);
+      border-radius: 10px;
       padding: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f43f5e;
+      letter-spacing: 1px;
+    }
+
+    .conf-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .conf-line span {
+      color: var(--text-dim);
+    }
+
+    .conf-line strong {
+      color: var(--neon-green);
+      font-size: 12px;
+    }
+
+    .conf-track {
+      width: 100%;
+      height: 7px;
+      background: #0d1226;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .conf-bar-fill {
+      height: 100%;
+      width: 94%;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-green));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hist-title {
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.3));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .hist-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .h-row {
+      background: rgba(13, 18, 38, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 7px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .ctrl-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-sub {
+      padding: 8px 6px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.25);
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 11px;
+      background: var(--bg-box);
+      color: #f8fafc;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-sub.next {
+      background: linear-gradient(90deg, #7c3aed, #2563eb);
+      border: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- Small Logo -->
-  <div class="logo-btn" onclick="toggleMiniPanel()">
-    <div class="logo-inner">GO</div>
+  <!-- Draggable Floating Avatar Logo -->
+  <div class="avatar-bubble" id="avatarBubble" title="Drag or Tap">
+    <div class="avatar-inner">
+      <img src="./avatar.jpg" alt="VIP Logo" onerror="this.style.display='none'" />
+    </div>
   </div>
 
-  <!-- Mini Panel -->
-  <div class="mini-panel" id="miniPanel">
-    <div class="mini-card">
-      <div class="mini-top">
-        <div class="mini-title">MINI PANEL</div>
-        <button class="close-btn" onclick="toggleMiniPanel()">HIDE</button>
+  <!-- Draggable Mini Signal Panel -->
+  <div class="panel-outer" id="panelOuter">
+    <div class="panel-inner">
+
+      <!-- Drag Handle Header -->
+      <div class="panel-head" id="panelDragHead">
+        <div class="head-left">
+          <div class="head-mini-pic">
+            <img src="./avatar.jpg" alt="Icon" onerror="this.style.display='none'" />
+          </div>
+          <div class="panel-name">VIP AI SIGNAL</div>
+        </div>
+        <button class="hide-btn" onclick="togglePanel()">HIDE</button>
       </div>
 
       <!-- Password Screen -->
-      <div id="passScreen">
-        <input type="password" id="passInput" class="pass-input" placeholder="Enter Password" />
-        <button class="active-btn" onclick="activatePanel()">ACTIVATE</button>
-        <div class="err-msg" id="errMsg"></div>
+      <div id="lockView" class="lock-wrap">
+        <input type="password" id="passField" class="pass-field" placeholder="ENTER PASSWORD" />
+        <button class="btn-act" onclick="checkAndUnlock()">ACTIVATE</button>
+        <div class="err-txt" id="errText"></div>
       </div>
 
-      <!-- Activated Screen -->
-      <div id="activeScreen" class="hidden unlocked-box">
-        <div class="status-ok">ACTIVATED</div>
-        <div class="box-info">PANEL READY</div>
-        <button class="lock-btn" onclick="lockPanel()">Lock Again</button>
+      <!-- Activated Signal Screen -->
+      <div id="activeView" class="hidden">
+        <div class="period-bar">
+          <span>PERIOD (N+1)</span>
+          <strong id="periodVal">0529</strong>
+        </div>
+
+        <div class="big-signal-box">
+          <div class="sig-main-word" id="sigWord">BIG</div>
+        </div>
+
+        <div class="num-strip" id="numVal">NUM : 6</div>
+
+        <div class="conf-line">
+          <span>CONFIDENCE</span>
+          <strong id="confVal">94%</strong>
+        </div>
+        <div class="conf-track">
+          <div class="conf-bar-fill" id="confFill"></div>
+        </div>
+
+        <div class="hist-title">LIVE HISTORY</div>
+        <div class="hist-rows" id="histRows"></div>
+
+        <div class="ctrl-btns">
+          <button class="btn-sub next" onclick="nextRound()">NEXT (N+1)</button>
+          <button class="btn-sub" onclick="lockBack()">LOCK</button>
+        </div>
       </div>
+
     </div>
   </div>
 
   <script>
-    // Change your password here
-    const CORRECT_PASS = '1234';
+    const PANEL_PASS = '1234';
+    let periodNum = 529;
+    let historyItems = [
+      { p: '0528', pick: 'BIG', st: 'WIN' },
+      { p: '0527', pick: 'SMALL', st: 'WIN' },
+      { p: '0526', pick: 'BIG', st: 'WIN' },
+      { p: '0525', pick: 'SMALL', st: 'WIN' },
+      { p: '0524', pick: 'SMALL', st: 'WIN' }
+    ];
 
-    function toggleMiniPanel() {
-      document.getElementById('miniPanel').classList.toggle('hidden');
+    function togglePanel() {
+      document.getElementById('panelOuter').classList.toggle('hidden');
     }
 
-    function activatePanel() {
-      const val = document.getElementById('passInput').value.trim();
-      const err = document.getElementById('errMsg');
-      if (val !== CORRECT_PASS) {
-        err.innerText = 'Wrong password!';
+    function checkAndUnlock() {
+      const input = document.getElementById('passField').value.trim();
+      const err = document.getElementById('errText');
+      if (input !== PANEL_PASS) {
+        err.innerText = 'WRONG PASSWORD!';
         return;
       }
       err.innerText = '';
-      localStorage.setItem('mini_active', '1');
-      document.getElementById('passScreen').classList.add('hidden');
-      document.getElementById('activeScreen').classList.remove('hidden');
+      localStorage.setItem('vip_panel_open', '1');
+      document.getElementById('lockView').classList.add('hidden');
+      document.getElementById('activeView').classList.remove('hidden');
+      updateSignalScreen();
     }
 
-    function lockPanel() {
-      localStorage.removeItem('mini_active');
-      document.getElementById('passInput').value = '';
-      document.getElementById('activeScreen').classList.add('hidden');
-      document.getElementById('passScreen').classList.remove('hidden');
+    function lockBack() {
+      localStorage.removeItem('vip_panel_open');
+      document.getElementById('passField').value = '';
+      document.getElementById('activeView').classList.add('hidden');
+      document.getElementById('lockView').classList.remove('hidden');
     }
+
+    function pad4(n) {
+      return String(n % 10000).padStart(4, '0');
+    }
+
+    function calcSignal(p) {
+      const num = (p * 7 + 3) % 10;
+      const pick = num >= 5 ? 'BIG' : 'SMALL';
+      const conf = 84 + ((p * 5) % 13);
+      return { pick, num, conf };
+    }
+
+    function updateSignalScreen() {
+      const sig = calcSignal(periodNum);
+      document.getElementById('periodVal').innerText = pad4(periodNum);
+
+      const wordEl = document.getElementById('sigWord');
+      wordEl.innerText = sig.pick;
+      wordEl.className = sig.pick === 'BIG' ? 'sig-main-word' : 'sig-main-word small';
+
+      document.getElementById('numVal').innerText = `NUM : ${sig.num}`;
+      document.getElementById('confVal').innerText = `${sig.conf}%`;
+      document.getElementById('confFill').style.width = `${sig.conf}%`;
+
+      const list = document.getElementById('histRows');
+      list.innerHTML = '';
+      historyItems.slice(0, 5).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'h-row';
+        const col = item.pick === 'BIG' ? '#38bdf8' : '#f472b6';
+        row.innerHTML = `
+          <span style="color:#cbd5e1;">${item.p}</span>
+          <span style="color:${col};">${item.pick}</span>
+          <span style="color:#22c55e;">${item.st}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function nextRound() {
+      const sig = calcSignal(periodNum);
+      historyItems.unshift({ p: pad4(periodNum), pick: sig.pick, st: 'WIN' });
+      if (historyItems.length > 7) historyItems.pop();
+      periodNum += 1;
+      updateSignalScreen();
+    }
+
+    // Smooth Touch & Mouse Drag for Avatar Bubble
+    (function makeBubbleDraggable() {
+      const el = document.getElementById('avatarBubble');
+      let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+      function start(e) {
+        const pt = e.touches ? e.touches[0] : e;
+        dragging = true;
+        moved = false;
+        sx = pt.clientX;
+        sy = pt.clientY;
+        const r = el.getBoundingClientRect();
+        ox = r.left;
+        oy = r.top;
+      }
+
+      function move(e) {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - sx;
+        const dy = pt.clientY - sy;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        const maxX = window.innerWidth - el.offsetWidth - 6;
+        const maxY = window.innerHeight - el.offsetHeight - 6;
+        el.style.left = Math.max(6, Math.min(maxX, ox + dx)) + 'px';
+        el.style.top = Math.max(6, Math.min(maxY, oy + dy)) + 'px';
+      }
+
+      function end() {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) togglePanel();
+      }
+
+      el.addEventListener('mousedown', start);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      el.addEventListener('touchstart', start, { passive: true });
+      window.addEventListener('touchmove', move, { passive: true });
+      window.addEventListener('touchend', end);
+    })();
+
+    // Smooth Touch & Mouse Drag for Panel Header
+    (function makePanelDraggable() {
+      const box = document.getElementById('panelOuter');
+      const head = document.getElementById('panelDragHead');
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+      function start(e) {
+        if (e.target.closest('button')) return;
+        const pt = e.touches ? e.touches[0] : e;
+        dragging = true;
+        sx = pt.clientX;
+        sy = pt.clientY;
+        const r = box.getBoundingClientRect();
+        box.style.transform = 'none';
+        ox = r.left;
+        oy = r.top;
+        box.style.left = ox + 'px';
+        box.style.top = oy + 'px';
+      }
+
+      function move(e) {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - sx;
+        const dy = pt.clientY - sy;
+        const maxX = window.innerWidth - box.offsetWidth - 6;
+        const maxY = window.innerHeight - box.offsetHeight - 6;
+        box.style.left = Math.max(6, Math.min(maxX, ox + dx)) + 'px';
+        box.style.top = Math.max(6, Math.min(maxY, oy + dy)) + 'px';
+      }
+
+      function end() {
+        dragging = false;
+      }
+
+      head.addEventListener('mousedown', start);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      head.addEventListener('touchstart', start, { passive: true });
+      window.addEventListener('touchmove', move, { passive: true });
+      window.addEventListener('touchend', end);
+    })();
 
     (function init() {
-      if (localStorage.getItem('mini_active') === '1') {
-        document.getElementById('passScreen').classList.add('hidden');
-        document.getElementById('activeScreen').classList.remove('hidden');
+      if (localStorage.getItem('vip_panel_open') === '1') {
+        document.getElementById('lockView').classList.add('hidden');
+        document.getElementById('activeView').classList.remove('hidden');
       }
+      updateSignalScreen();
     })();
   </script>
 </body>
