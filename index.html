@@ -3,25 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexus AI — Smart Signal & N+1 Period Bot</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
-
+  <title>Mini Panel — Password Lock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-deep: #050711;
-      --bg-card: rgba(16, 22, 46, 0.88);
-      --bg-pill: #0b1024;
-      --border: rgba(129, 140, 248, 0.22);
-      --neon-blue: #38bdf8;
-      --neon-purple: #8b5cf6;
-      --neon-green: #22c55e;
-      --neon-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-dim: #94a3b8;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -30,652 +14,233 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.22), transparent 48%),
-        radial-gradient(circle at 15% 35%, rgba(56, 189, 248, 0.12), transparent 42%),
-        var(--bg-deep);
-      color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 40px;
+      background: #141824;
+      overflow: hidden;
+      position: relative;
     }
 
-    .wrap {
-      max-width: 440px;
-      margin: 0 auto;
-      padding: 12px 14px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ai-orb {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: #fff;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.8px;
-      color: var(--neon-blue);
-      font-weight: 700;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .pulse {
-      width: 7px;
-      height: 7px;
+    /* Small Logo Button on Screen */
+    .logo-btn {
+      position: fixed;
+      left: 18px;
+      top: 90px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: var(--neon-green);
-      box-shadow: 0 0 8px var(--neon-green);
+      background: linear-gradient(135deg, #22d3ee, #ec4899);
+      padding: 2.5px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+      user-select: none;
     }
 
-    /* Stats Grid like reference */
-    .stats-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 8px;
-      text-align: center;
-    }
-
-    .stat-box small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--text-dim);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .stat-box strong {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 800;
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #090d1c;
       color: #fff;
-    }
-
-    .wl-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .wl-chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
     }
 
-    .wl-chip span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+    /* Mini Panel */
+    .mini-panel {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 32px);
+      max-width: 300px;
+      background: linear-gradient(145deg, #22d3ee, #6366f1, #ec4899);
+      padding: 2px;
+      border-radius: 16px;
+      z-index: 90;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
 
-    /* Main Signal Console */
-    .console-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: 20px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.7);
+    .mini-card {
+      background: #090d1c;
+      border-radius: 14px;
+      padding: 14px;
+      color: #f8fafc;
     }
 
-    .console-top {
+    .mini-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
     }
 
-    .ready-badge {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .timer-pill {
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #4ade80;
+    .mini-title {
+      font-family: 'Orbitron', sans-serif;
       font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
+      letter-spacing: 0.6px;
     }
 
-    .ctrl-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .ctrl-label {
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.7px;
-      color: var(--text-dim);
-      margin-bottom: 5px;
-      display: block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
-    .seg-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-pill);
-      border: 1px solid var(--border);
+    .hidden {
+      display: none !important;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .seg-group.two {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .seg-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: linear-gradient(135deg, var(--neon-green), #16a34a);
-      color: #052e16;
-    }
-
-    .seg-btn.active-blue {
-      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      background: #121933;
       color: #fff;
-    }
-
-    /* Period Sync Box */
-    .sync-box {
-      background: var(--bg-pill);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-
-    .period-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      margin-bottom: 6px;
-    }
-
-    .period-line span {
-      color: var(--text-dim);
-    }
-
-    .period-line strong {
-      font-family: 'JetBrains Mono', monospace;
-      color: #e2e8f0;
-    }
-
-    .period-line strong.target-n1 {
-      color: #4ade80;
-    }
-
-    .sync-flex {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .p-input {
-      flex: 1;
-      background: #060914;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 8px;
-      padding: 8px 10px;
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 13px;
+      text-align: center;
       outline: none;
-    }
-
-    .btn-mini {
-      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-      border: none;
-      border-radius: 8px;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 0 12px;
-      cursor: pointer;
-    }
-
-    /* Glowing Center Signal Ring */
-    .ring-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 0 6px;
-    }
-
-    .glow-ring {
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      border: 3px solid var(--neon-green);
-      box-shadow: 0 0 26px rgba(34, 197, 94, 0.32), inset 0 0 18px rgba(34, 197, 94, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(11, 16, 36, 0.9);
       margin-bottom: 10px;
     }
 
-    .glow-ring.red-mode {
-      border-color: var(--neon-red);
-      box-shadow: 0 0 26px rgba(239, 68, 68, 0.32), inset 0 0 18px rgba(239, 68, 68, 0.14);
-    }
-
-    .sig-pick-main {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-
-    .sig-pick-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .btn-cta {
+    .active-btn {
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 10px;
       border: none;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff;
-      font-size: 13.5px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #10b981, #22d3ee);
+      color: #041318;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .err-msg {
+      color: #f87171;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 14px;
+    }
+
+    .unlocked-box {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .status-ok {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .box-info {
+      background: #121933;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: #38bdf8;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
-    }
-
-    /* History Card */
-    .card-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-
-    .card-box h3 {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .log-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 4px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-      font-size: 11.5px;
-    }
-
-    .log-row:last-child {
-      border-bottom: none;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      color: #cbd5e1;
-    }
-
-    .tag-win {
-      color: #4ade80;
-      font-weight: 700;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--neon-green);
-      color: #052e16;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 15px;
-      border-radius: 999px;
-      opacity: 0;
-      transition: opacity 0.2s;
-      pointer-events: none;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
 
-    <!-- Header -->
-    <div class="topbar">
-      <div class="brand-row">
-        <div class="ai-orb">AI</div>
-        <div>
-          <div class="brand-title">Nexus Signal AI</div>
-          <div class="brand-sub">SMART SIGNAL & N+1 BOT</div>
-        </div>
-      </div>
-      <div class="live-pill">
-        <span class="pulse"></span>
-        <span>LIVE</span>
-      </div>
-    </div>
-
-    <!-- Top Stat Cards -->
-    <div class="stats-3">
-      <div class="stat-box">
-        <small>Accuracy</small>
-        <strong style="color:#c084fc;">86%</strong>
-      </div>
-      <div class="stat-box">
-        <small>Today's Signals</small>
-        <strong id="todaySigCount" style="color:#38bdf8;">18</strong>
-      </div>
-      <div class="stat-box">
-        <small>Win Rate</small>
-        <strong style="color:#4ade80;">84%</strong>
-      </div>
-    </div>
-
-    <!-- Wins / Losses / Pending -->
-    <div class="wl-3">
-      <div class="wl-chip" style="color:#4ade80;">WINS <span id="winCount">15</span></div>
-      <div class="wl-chip" style="color:#f87171;">LOSSES <span id="lossCount">3</span></div>
-      <div class="wl-chip" style="color:#38bdf8;">PENDING <span>1</span></div>
-    </div>
-
-    <!-- Main Console -->
-    <div class="console-card">
-      <div class="console-top">
-        <span class="ready-badge">● Ready</span>
-        <span class="timer-pill" id="timerBadge">00:30</span>
-      </div>
-
-      <div class="ctrl-row">
-        <div>
-          <span class="ctrl-label">CYCLE</span>
-          <div class="seg-group">
-            <button class="seg-btn active" onclick="setCycle(30, this)">30S</button>
-            <button class="seg-btn" onclick="setCycle(60, this)">1M</button>
-            <button class="seg-btn" onclick="setCycle(180, this)">3M</button>
-          </div>
-        </div>
-        <div>
-          <span class="ctrl-label">STRATEGY</span>
-          <div class="seg-group two">
-            <button class="seg-btn active-blue" onclick="setStrategy('AI', this)">AI</button>
-            <button class="seg-btn" onclick="setStrategy('TREND', this)">TREND</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Exact Period Sync (N and N+1) -->
-      <div class="sync-box">
-        <div class="period-line">
-          <span>Current Period (N):</span>
-          <strong id="curPeriodDisp">20261208100051982</strong>
-        </div>
-        <div class="period-line" style="margin-bottom:0;">
-          <span>Next Target (N+1):</span>
-          <strong id="nextPeriodDisp" class="target-n1">20261208100051983</strong>
-        </div>
-
-        <div class="sync-flex">
-          <input type="text" id="livePeriodInput" class="p-input" placeholder="Paste exact current period (N)" />
-          <button class="btn-mini" onclick="syncExactPeriod()">Sync N</button>
-        </div>
-      </div>
-
-      <!-- Glowing Signal Ring -->
-      <div class="ring-wrap">
-        <div class="glow-ring" id="signalRing">
-          <div class="sig-pick-main" id="mainPickText" style="color:#4ade80;">BIG</div>
-          <div class="sig-pick-sub" id="subPickText">GREEN • #7</div>
-        </div>
-        <button class="btn-cta" onclick="copyAndPush()">Copy Next Signal (N+1)</button>
-      </div>
-    </div>
-
-    <!-- Recent Log -->
-    <div class="card-box">
-      <h3>
-        <span>Signal History</span>
-        <span style="font-size:11px; color:var(--text-dim);">N+1 Log</span>
-      </h3>
-      <div id="logContainer"></div>
-    </div>
-
+  <!-- Small Logo -->
+  <div class="logo-btn" onclick="toggleMiniPanel()">
+    <div class="logo-inner">GO</div>
   </div>
 
-  <div class="toast" id="toast">Synced!</div>
+  <!-- Mini Panel -->
+  <div class="mini-panel" id="miniPanel">
+    <div class="mini-card">
+      <div class="mini-top">
+        <div class="mini-title">MINI PANEL</div>
+        <button class="close-btn" onclick="toggleMiniPanel()">HIDE</button>
+      </div>
+
+      <!-- Password Screen -->
+      <div id="passScreen">
+        <input type="password" id="passInput" class="pass-input" placeholder="Enter Password" />
+        <button class="active-btn" onclick="activatePanel()">ACTIVATE</button>
+        <div class="err-msg" id="errMsg"></div>
+      </div>
+
+      <!-- Activated Screen -->
+      <div id="activeScreen" class="hidden unlocked-box">
+        <div class="status-ok">ACTIVATED</div>
+        <div class="box-info">PANEL READY</div>
+        <button class="lock-btn" onclick="lockPanel()">Lock Again</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    let cycleSec = 30;
-    let strategy = 'AI';
-    // Exact anchor synced with live period
-    let anchorPeriod = 20261208100051982n;
-    let anchorTimeMs = Date.now();
-    let lastPeriodStr = '';
-    let logs = [];
+    // Change your password here
+    const CORRECT_PASS = '1234';
 
-    function notify(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+    function toggleMiniPanel() {
+      document.getElementById('miniPanel').classList.toggle('hidden');
     }
 
-    function syncExactPeriod() {
-      const raw = document.getElementById('livePeriodInput').value.trim();
-      if (!/^\d{10,25}$/.test(raw)) {
-        notify('Enter valid period number');
+    function activatePanel() {
+      const val = document.getElementById('passInput').value.trim();
+      const err = document.getElementById('errMsg');
+      if (val !== CORRECT_PASS) {
+        err.innerText = 'Wrong password!';
         return;
       }
-      anchorPeriod = BigInt(raw);
-      anchorTimeMs = Date.now();
-      lastPeriodStr = '';
-      renderTick();
-      notify('Exact Period (N) Synced!');
+      err.innerText = '';
+      localStorage.setItem('mini_active', '1');
+      document.getElementById('passScreen').classList.add('hidden');
+      document.getElementById('activeScreen').classList.remove('hidden');
     }
 
-    function setCycle(sec, btn) {
-      cycleSec = sec;
-      anchorTimeMs = Date.now();
-      lastPeriodStr = '';
-      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderTick();
-    }
-
-    function setStrategy(mode, btn) {
-      strategy = mode;
-      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active-blue'));
-      btn.classList.add('active-blue');
-      const nextStr = document.getElementById('nextPeriodDisp').innerText;
-      applySignal(nextStr);
-      notify(`Mode: ${mode}`);
-    }
-
-    function generatePick(nextStr) {
-      let sum = 0;
-      for (let i = 0; i < nextStr.length; i++) {
-        sum += nextStr.charCodeAt(i) * (i + 3);
-      }
-      if (strategy === 'TREND') sum += 17;
-
-      const num = sum % 10;
-      const size = num >= 5 ? 'BIG' : 'SMALL';
-      const color = (num === 0 || num === 5) ? 'VIOLET' : (num % 2 === 1 ? 'GREEN' : 'RED');
-      return { size, color, num };
-    }
-
-    function applySignal(nextStr) {
-      const pick = generatePick(nextStr);
-      const mainEl = document.getElementById('mainPickText');
-      const subEl = document.getElementById('subPickText');
-      const ringEl = document.getElementById('signalRing');
-
-      mainEl.innerText = pick.size;
-      subEl.innerText = `${pick.color} • #${pick.num}`;
-
-      if (pick.color === 'RED') {
-        mainEl.style.color = '#f87171';
-        ringEl.classList.add('red-mode');
-      } else {
-        mainEl.style.color = '#4ade80';
-        ringEl.classList.remove('red-mode');
-      }
-    }
-
-    function addLog(periodStr) {
-      const pick = generatePick(periodStr);
-      logs.unshift({ period: periodStr, pick: `${pick.size} / ${pick.color} (#${pick.num})` });
-      if (logs.length > 6) logs.pop();
-
-      const box = document.getElementById('logContainer');
-      box.innerHTML = '';
-      logs.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'log-row';
-        div.innerHTML = `
-          <span class="mono">${item.period}</span>
-          <strong>${item.pick}</strong>
-          <span class="tag-win">SIGNAL</span>
-        `;
-        box.appendChild(div);
-      });
-    }
-
-    function renderTick() {
-      const elapsedSec = Math.floor((Date.now() - anchorTimeMs) / 1000);
-      const rem = cycleSec - (elapsedSec % cycleSec);
-      const m = String(Math.floor(rem / 60)).padStart(2, '0');
-      const s = String(rem % 60).padStart(2, '0');
-      document.getElementById('timerBadge').innerText = `${m}:${s}`;
-
-      const stepsPassed = BigInt(Math.floor(elapsedSec / cycleSec));
-      const curBig = anchorPeriod + stepsPassed;
-      const nextBig = curBig + 1n;
-
-      const curStr = curBig.toString();
-      const nextStr = nextBig.toString();
-
-      if (curStr !== lastPeriodStr) {
-        if (lastPeriodStr !== '') {
-          addLog(nextStr);
-          const cntEl = document.getElementById('todaySigCount');
-          cntEl.innerText = String(parseInt(cntEl.innerText, 10) + 1);
-        }
-        lastPeriodStr = curStr;
-        document.getElementById('curPeriodDisp').innerText = curStr;
-        document.getElementById('nextPeriodDisp').innerText = nextStr;
-        applySignal(nextStr);
-      }
-    }
-
-    function copyAndPush() {
-      const n1 = document.getElementById('nextPeriodDisp').innerText;
-      const pick = document.getElementById('mainPickText').innerText;
-      const sub = document.getElementById('subPickText').innerText;
-      navigator.clipboard.writeText(`⚡ Next Period (N+1): ${n1}\n🎯 Signal: ${pick} (${sub})`);
-      notify('Next Signal (N+1) Copied!');
+    function lockPanel() {
+      localStorage.removeItem('mini_active');
+      document.getElementById('passInput').value = '';
+      document.getElementById('activeScreen').classList.add('hidden');
+      document.getElementById('passScreen').classList.remove('hidden');
     }
 
     (function init() {
-      renderTick();
-      for (let i = 4; i >= 1; i--) {
-        addLog((anchorPeriod + BigInt(i)).toString());
+      if (localStorage.getItem('mini_active') === '1') {
+        document.getElementById('passScreen').classList.add('hidden');
+        document.getElementById('activeScreen').classList.remove('hidden');
       }
-      setInterval(renderTick, 1000);
     })();
   </script>
 </body>
