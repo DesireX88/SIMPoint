@@ -6,7 +6,7 @@
   <title>ST Team — AI Signal Panel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     * {
@@ -22,30 +22,30 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.18), transparent 45%),
-        #050814;
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.24), transparent 45%),
+        #050711;
     }
 
-    @keyframes borderGlow {
+    @keyframes neonFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    /* Small Floating Logo Bubble */
+    /* Floating Logo Bubble with User Photo */
     .float-logo {
       position: fixed;
       left: 0;
       top: 0;
-      width: 54px;
-      height: 54px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
       background-size: 250% 250%;
-      animation: borderGlow 4s ease infinite;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+      animation: neonFlow 3.5s ease infinite;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.55), 0 0 28px rgba(236, 72, 153, 0.35);
       z-index: 300;
       touch-action: none;
       user-select: none;
@@ -57,10 +57,7 @@
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #090e20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #090d1f;
       position: relative;
       pointer-events: none;
     }
@@ -69,131 +66,104 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      position: relative;
-      z-index: 2;
+      display: block;
     }
 
-    .logo-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 900;
-      color: #38bdf8;
-      z-index: 1;
-    }
-
-    /* Compact Draggable Panel */
-    .panel-wrap {
+    /* Neon Panel Frame */
+    .panel-frame {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(295px, calc(100vw - 24px));
-      border-radius: 18px;
-      padding: 2px;
-      background: linear-gradient(145deg, #22d3ee, #a855f7, #ec4899);
-      background-size: 250% 250%;
-      animation: borderGlow 5s ease infinite;
-      box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), 0 16px 38px rgba(0, 0, 0, 0.75);
+      width: min(300px, calc(100vw - 24px));
+      border-radius: 20px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #22d3ee, #8b5cf6, #ec4899);
+      background-size: 260% 260%;
+      animation: neonFlow 4.5s ease infinite;
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.28), 0 0 32px rgba(236, 72, 153, 0.28), 0 18px 42px rgba(0, 0, 0, 0.85);
       z-index: 200;
       user-select: none;
       will-change: transform;
     }
 
-    .panel-box {
-      background: rgba(7, 11, 24, 0.96);
-      border-radius: 16px;
-      padding: 11px;
+    .panel-inner {
+      background: #060916;
+      border-radius: 18px;
+      padding: 12px;
       color: #f8fafc;
     }
 
-    .panel-top {
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-bottom: 8px;
-      margin-bottom: 9px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-      touch-action: none;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       cursor: grab;
+      touch-action: none;
     }
 
-    .panel-top:active {
+    .panel-head:active {
       cursor: grabbing;
     }
 
-    .brand-mini {
+    .brand-box {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       pointer-events: none;
     }
 
-    .brand-pic {
-      width: 26px;
-      height: 26px;
+    .head-pic {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       overflow: hidden;
       border: 1.5px solid #22d3ee;
-      position: relative;
-      background: #101730;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
       flex-shrink: 0;
     }
 
-    .brand-pic img {
+    .head-pic img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      position: relative;
-      z-index: 2;
+      display: block;
     }
 
-    .brand-pic span {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      font-weight: 800;
-      color: #22d3ee;
-      z-index: 1;
-    }
-
-    .brand-txt {
+    .brand-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #38bdf8, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .top-right {
+    .head-actions {
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .online-tag {
+    .online-pill {
       font-size: 9.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: #4ade80;
       background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      border: 1px solid rgba(74, 222, 128, 0.4);
       padding: 2px 7px;
       border-radius: 999px;
     }
 
-    .btn-x {
+    .hide-pill {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #cbd5e1;
-      font-size: 9.5px;
+      color: #e2e8f0;
+      font-size: 9px;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 6px;
@@ -204,100 +174,131 @@
       display: none !important;
     }
 
-    /* Key Gate */
-    .key-form {
+    /* Key Activation View */
+    .key-wrap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      padding: 2px 0;
     }
 
-    .key-in {
+    .sub-tag {
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #94a3b8;
+    }
+
+    .key-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0c1226;
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border-radius: 12px;
+      padding: 0 11px;
+      box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.12);
+    }
+
+    .key-icon {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .key-input {
       width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(34, 211, 238, 0.5);
-      background: #0d142b;
+      border: none;
+      background: transparent;
       color: #fff;
+      padding: 11px 4px;
       font-size: 12px;
       font-weight: 700;
-      text-align: center;
       outline: none;
     }
 
-    .btn-act {
+    .activate-btn {
       width: 100%;
-      padding: 10px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
+      padding: 11px;
       background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
       color: #fff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 900;
       letter-spacing: 0.8px;
       cursor: pointer;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
     }
 
-    .err-note {
+    .err-txt {
       color: #f87171;
       font-size: 10.5px;
-      text-align: center;
-      min-height: 13px;
       font-weight: 700;
+      text-align: center;
+      min-height: 14px;
     }
 
-    /* Signal & Next Number Row */
-    .sig-grid {
+    /* Active Signal View */
+    .top-signal-row {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 7px;
       margin-bottom: 8px;
     }
 
-    .sig-box, .num-box {
-      background: #0d142b;
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      border-radius: 10px;
+    .box-neon-cyan {
+      background: linear-gradient(145deg, #0d1630, #090e20);
+      border: 1.5px solid rgba(34, 211, 238, 0.48);
+      box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.14);
+      border-radius: 12px;
       padding: 8px 6px;
       text-align: center;
     }
 
-    .num-box {
-      border-color: rgba(236, 72, 153, 0.4);
+    .box-neon-pink {
+      background: linear-gradient(145deg, #170e2e, #0b091a);
+      border: 1.5px solid rgba(236, 72, 153, 0.5);
+      box-shadow: inset 0 0 12px rgba(236, 72, 153, 0.14);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
     }
 
-    .box-lbl {
+    .lbl-sm {
       display: block;
       font-size: 9px;
-      color: #94a3b8;
       font-weight: 700;
+      color: #cbd5e1;
       margin-bottom: 2px;
     }
 
-    .sig-val {
+    .val-big {
       font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: #4ade80;
-      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.55);
     }
 
-    .sig-val.small {
+    .val-big.small {
       color: #f472b6;
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.55);
     }
 
-    .num-val {
+    .val-num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: #e879f9;
+      text-shadow: 0 0 12px rgba(232, 121, 249, 0.55);
     }
 
-    /* Confidence */
-    .conf-row {
-      background: #0d142b;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 10px;
+    .conf-card {
+      background: #0c1226;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 11px;
       padding: 7px 9px;
       margin-bottom: 8px;
     }
@@ -305,23 +306,24 @@
     .conf-top {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 10px;
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-weight: 800;
+      margin-bottom: 5px;
     }
 
-    .conf-top span { color: #cbd5e1; }
+    .conf-top span { color: #e2e8f0; }
     .conf-top strong { color: #22d3ee; font-family: 'Orbitron', sans-serif; }
 
-    .bar-bg {
+    .meter-bg {
       width: 100%;
       height: 6px;
-      background: #060913;
+      background: #060914;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .bar-fill {
+    .meter-fill {
       height: 100%;
       width: 94%;
       background: linear-gradient(90deg, #22d3ee, #4ade80);
@@ -329,64 +331,68 @@
       transition: width 0.3s ease;
     }
 
-    /* Compact History */
-    .hist-wrap {
-      background: #0d142b;
-      border: 1px solid rgba(168, 85, 247, 0.32);
-      border-radius: 10px;
+    .hist-card {
+      background: #0c1226;
+      border: 1.5px solid rgba(168, 85, 247, 0.42);
+      border-radius: 12px;
       padding: 7px;
       margin-bottom: 8px;
     }
 
-    .hist-top {
+    .hist-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 10px;
       font-weight: 800;
-      color: #e2e8f0;
-      margin-bottom: 5px;
+      color: #f8fafc;
+      margin-bottom: 6px;
       padding: 0 2px;
     }
 
-    .timer-txt {
-      font-family: 'Orbitron', sans-serif;
-      color: #4ade80;
-      font-size: 10px;
+    .view-chip {
+      font-size: 8.5px;
+      color: #e879f9;
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      padding: 1px 6px;
+      border-radius: 999px;
     }
 
-    .hist-list {
+    .hist-rows {
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
-    .h-item {
-      background: #080d1d;
-      border-radius: 6px;
-      padding: 4px 7px;
+    .hist-row {
+      background: #070b18;
+      border-radius: 7px;
+      padding: 5px 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 9.5px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    .tg-btn {
-      display: block;
+    .tg-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       width: 100%;
       padding: 8px;
-      border-radius: 9px;
-      text-align: center;
+      border-radius: 10px;
       text-decoration: none;
       background: linear-gradient(90deg, #0284c7, #2563eb);
       color: #fff;
       font-size: 10.5px;
       font-weight: 800;
       margin-bottom: 6px;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.4);
     }
 
-    .lock-link {
+    .lock-btn {
       width: 100%;
       padding: 6px;
       border-radius: 8px;
@@ -404,85 +410,87 @@
   <!-- Floating Logo Bubble -->
   <div class="float-logo" id="floatLogo">
     <div class="float-logo-inner">
-      <div class="logo-fallback">AI</div>
-      <img src="./avatar.jpg" alt="Logo" onerror="this.remove()" />
+      <img src="avatar.jpg?v=2" alt="Logo" />
     </div>
   </div>
 
-  <!-- Compact Floating Panel -->
-  <div class="panel-wrap" id="panelWrap">
-    <div class="panel-box">
+  <!-- Floating Neon Panel -->
+  <div class="panel-frame" id="panelFrame">
+    <div class="panel-inner">
 
-      <div class="panel-top" id="panelDragHead">
-        <div class="brand-mini">
-          <div class="brand-pic">
-            <span>AI</span>
-            <img src="./avatar.jpg" alt="Icon" onerror="this.remove()" />
+      <div class="panel-head" id="panelDragHead">
+        <div class="brand-box">
+          <div class="head-pic">
+            <img src="avatar.jpg?v=2" alt="Icon" />
           </div>
-          <div class="brand-txt">SIGNAL PANEL</div>
+          <div class="brand-title">AI SIGNAL PANEL</div>
         </div>
-        <div class="top-right">
-          <span class="online-tag">● Online</span>
-          <button class="btn-x" onclick="togglePanel()">HIDE</button>
+        <div class="head-actions">
+          <span class="online-pill">● Online</span>
+          <button class="hide-pill" onclick="togglePanel()">HIDE</button>
         </div>
       </div>
 
       <!-- Access Key Screen -->
-      <div id="lockScreen" class="key-form">
-        <input type="password" id="keyInput" class="key-in" placeholder="Enter Access Key" />
-        <button class="btn-act" onclick="activatePanel()">Activate</button>
-        <div class="err-note" id="errNote"></div>
+      <div id="lockScreen" class="key-wrap">
+        <div class="sub-tag">PREMIUM SIGNAL PANEL</div>
+        <div class="key-box">
+          <span class="key-icon">🔑</span>
+          <input type="password" id="keyInput" class="key-input" placeholder="Enter Access Key" />
+        </div>
+        <button class="activate-btn" onclick="activatePanel()">🔒 Activate</button>
+        <div class="err-txt" id="errTxt"></div>
       </div>
 
       <!-- Active Signal Screen -->
-      <div id="mainScreen" class="hidden">
-        <div class="sig-grid">
-          <div class="sig-box">
-            <span class="box-lbl">Current Signal</span>
-            <div class="sig-val" id="sigVal">BIG</div>
+      <div id="activeScreen" class="hidden">
+        <div class="top-signal-row">
+          <div class="box-neon-cyan">
+            <span class="lbl-sm">Current Signal</span>
+            <div class="val-big" id="sigOut">BIG ▲</div>
           </div>
-          <div class="num-box">
-            <span class="box-lbl">Next Number</span>
-            <div class="num-val" id="numVal">6</div>
+          <div class="box-neon-pink">
+            <span class="lbl-sm">Next Number</span>
+            <div class="val-num" id="numOut">6</div>
           </div>
         </div>
 
-        <div class="conf-row">
+        <div class="conf-card">
           <div class="conf-top">
-            <span>Confidence</span>
-            <strong id="confVal">94%</strong>
+            <span>🛡 Confidence</span>
+            <strong id="confOut">94%</strong>
           </div>
-          <div class="bar-bg">
-            <div class="bar-fill" id="confFill"></div>
+          <div class="meter-bg">
+            <div class="meter-fill" id="confFill"></div>
           </div>
         </div>
 
-        <div class="hist-wrap">
-          <div class="hist-top">
-            <span>Live Signals History</span>
-            <span class="timer-txt" id="secLeft">30s</span>
+        <div class="hist-card">
+          <div class="hist-head">
+            <span>📈 Live Signals History</span>
+            <span class="view-chip" id="timerChip">30s</span>
           </div>
-          <div class="hist-list" id="histList"></div>
+          <div class="hist-rows" id="histRows"></div>
         </div>
 
-        <a id="tgLink" href="https://t.me/your_channel_here" target="_blank" rel="noopener noreferrer" class="tg-btn">
-          Join Telegram Channel
+        <a href="https://t.me/your_channel_here" target="_blank" rel="noopener noreferrer" class="tg-link-btn">
+          ✈ Join Telegram Channel
         </a>
 
-        <button class="lock-link" onclick="lockPanel()">Lock Key</button>
+        <button class="lock-btn" onclick="lockPanel()">Lock Key</button>
       </div>
 
     </div>
   </div>
 
   <script>
-    const ACCESS_KEY = '1234';
-    const CYCLE_SEC = 30;
-    const startSec = Math.floor(Date.now() / 1000);
-    let serialId = 1048;
-    let lastTickStep = -1;
+    const KEY_CODE = '1234';
+    const INTERVAL_SEC = 30;
+    const bootSec = Math.floor(Date.now() / 1000);
+    let baseId = 1048;
+    let lastCycle = -1;
 
-    let rows = [
+    let historyList = [
       { id: '#1047', pick: 'BIG', st: 'WIN', tm: '10:44 PM' },
       { id: '#1046', pick: 'SMALL', st: 'WIN', tm: '10:43 PM' },
       { id: '#1045', pick: 'BIG', st: 'WIN', tm: '10:42 PM' },
@@ -490,174 +498,173 @@
     ];
 
     function togglePanel() {
-      document.getElementById('panelWrap').classList.toggle('hidden');
+      document.getElementById('panelFrame').classList.toggle('hidden');
     }
 
     function activatePanel() {
-      const k = document.getElementById('keyInput').value.trim();
-      const err = document.getElementById('errNote');
-      if (k !== ACCESS_KEY) {
+      const val = document.getElementById('keyInput').value.trim();
+      const err = document.getElementById('errTxt');
+      if (val !== KEY_CODE) {
         err.innerText = 'Invalid Access Key';
         return;
       }
       err.innerText = '';
-      localStorage.setItem('st_panel_active', '1');
+      localStorage.setItem('st_active_v3', '1');
       document.getElementById('lockScreen').classList.add('hidden');
-      document.getElementById('mainScreen').classList.remove('hidden');
-      lastTickStep = -1;
-      tickEngine();
+      document.getElementById('activeScreen').classList.remove('hidden');
+      lastCycle = -1;
+      runLoop();
     }
 
     function lockPanel() {
-      localStorage.removeItem('st_panel_active');
+      localStorage.removeItem('st_active_v3');
       document.getElementById('keyInput').value = '';
-      document.getElementById('mainScreen').classList.add('hidden');
+      document.getElementById('activeScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.remove('hidden');
     }
 
-    function nowTimeStr() {
+    function formatTimeNow() {
       return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    function buildSignal(numSeed) {
-      const nextNum = (numSeed * 7 + 3) % 10;
+    function generatePick(seed) {
+      const nextNum = (seed * 7 + 3) % 10;
       const pick = nextNum >= 5 ? 'BIG' : 'SMALL';
-      const conf = 86 + ((numSeed * 3) % 11);
+      const conf = 86 + ((seed * 3) % 11);
       return { pick, nextNum, conf };
     }
 
-    function renderHistory() {
-      const box = document.getElementById('histList');
-      box.innerHTML = '';
-      rows.slice(0, 4).forEach(r => {
+    function drawHistory() {
+      const wrap = document.getElementById('histRows');
+      wrap.innerHTML = '';
+      historyList.slice(0, 4).forEach(item => {
         const div = document.createElement('div');
-        div.className = 'h-item';
-        const col = r.pick === 'BIG' ? '#38bdf8' : '#f472b6';
+        div.className = 'hist-row';
+        const col = item.pick === 'BIG' ? '#38bdf8' : '#e879f9';
         div.innerHTML = `
-          <span style="color:#94a3b8;">${r.id}</span>
-          <span style="color:${col};">${r.pick}</span>
-          <span style="color:#4ade80;">✔ ${r.st}</span>
-          <span style="color:#64748b;">${r.tm}</span>
+          <span style="color:#94a3b8;">${item.id}</span>
+          <span style="color:${col};">${item.pick}</span>
+          <span style="color:#4ade80;">✔ ${item.st}</span>
+          <span style="color:#64748b;">${item.tm}</span>
         `;
-        box.appendChild(div);
+        wrap.appendChild(div);
       });
     }
 
-    function applySignal(seed) {
-      const s = buildSignal(seed);
-      const sEl = document.getElementById('sigVal');
-      sEl.innerText = s.pick;
-      sEl.className = s.pick === 'BIG' ? 'sig-val' : 'sig-val small';
+    function drawSignal(seed) {
+      const data = generatePick(seed);
+      const sEl = document.getElementById('sigOut');
+      sEl.innerText = data.pick === 'BIG' ? 'BIG ▲' : 'SMALL ▼';
+      sEl.className = data.pick === 'BIG' ? 'val-big' : 'val-big small';
 
-      document.getElementById('numVal').innerText = String(s.nextNum);
-      document.getElementById('confVal').innerText = `${s.conf}%`;
-      document.getElementById('confFill').style.width = `${s.conf}%`;
+      document.getElementById('numOut').innerText = String(data.nextNum);
+      document.getElementById('confOut').innerText = `${data.conf}%`;
+      document.getElementById('confFill').style.width = `${data.conf}%`;
     }
 
-    function tickEngine() {
+    function runLoop() {
       const now = Math.floor(Date.now() / 1000);
-      const elapsed = Math.max(0, now - startSec);
-      const step = Math.floor(elapsed / CYCLE_SEC);
-      const rem = CYCLE_SEC - (elapsed % CYCLE_SEC);
+      const elapsed = Math.max(0, now - bootSec);
+      const cycle = Math.floor(elapsed / INTERVAL_SEC);
+      const rem = INTERVAL_SEC - (elapsed % INTERVAL_SEC);
 
-      const secEl = document.getElementById('secLeft');
-      if (secEl) secEl.innerText = `${rem}s`;
+      const chip = document.getElementById('timerChip');
+      if (chip) chip.innerText = `${rem}s`;
 
-      if (step !== lastTickStep) {
-        if (lastTickStep !== -1) {
-          const prevSeed = serialId + lastTickStep;
-          const prevSig = buildSignal(prevSeed);
-          rows.unshift({
+      if (cycle !== lastCycle) {
+        if (lastCycle !== -1) {
+          const prevSeed = baseId + lastCycle;
+          const prevData = generatePick(prevSeed);
+          historyList.unshift({
             id: `#${prevSeed}`,
-            pick: prevSig.pick,
+            pick: prevData.pick,
             st: 'WIN',
-            tm: nowTimeStr()
+            tm: formatTimeNow()
           });
-          if (rows.length > 6) rows.pop();
+          if (historyList.length > 6) historyList.pop();
         }
-        lastTickStep = step;
-        applySignal(serialId + step);
-        renderHistory();
+        lastCycle = cycle;
+        drawSignal(baseId + cycle);
+        drawHistory();
       }
     }
 
-    function enableFastDrag(el, handle, onTap) {
+    function bindDrag(el, handle, onTap) {
       let dragging = false, moved = false;
-      let startX = 0, startY = 0;
-      let x = 0, y = 0, targetX = 0, targetY = 0;
-      let frame = null;
+      let sx = 0, sy = 0, x = 0, y = 0, tx = 0, ty = 0;
+      let raf = null;
 
-      function updateTransform() {
+      function apply() {
         const maxX = Math.max(6, window.innerWidth - el.offsetWidth - 6);
         const maxY = Math.max(6, window.innerHeight - el.offsetHeight - 6);
-        x = Math.max(6, Math.min(maxX, targetX));
-        y = Math.max(6, Math.min(maxY, targetY));
+        x = Math.max(6, Math.min(maxX, tx));
+        y = Math.max(6, Math.min(maxY, ty));
         el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        frame = null;
+        raf = null;
       }
 
-      el.setPos = function(nx, ny) {
-        targetX = nx;
-        targetY = ny;
-        updateTransform();
+      el.moveTo = function(nx, ny) {
+        tx = nx;
+        ty = ny;
+        apply();
       };
 
-      function onDown(e) {
+      function down(e) {
         if (e.target.closest('button')) return;
         const pt = e.touches ? e.touches[0] : e;
         dragging = true;
         moved = false;
-        startX = pt.clientX - x;
-        startY = pt.clientY - y;
+        sx = pt.clientX - x;
+        sy = pt.clientY - y;
       }
 
-      function onMove(e) {
+      function move(e) {
         if (!dragging) return;
         const pt = e.touches ? e.touches[0] : e;
-        const nx = pt.clientX - startX;
-        const ny = pt.clientY - startY;
+        const nx = pt.clientX - sx;
+        const ny = pt.clientY - sy;
         if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) moved = true;
-        targetX = nx;
-        targetY = ny;
-        if (!frame) frame = requestAnimationFrame(updateTransform);
+        tx = nx;
+        ty = ny;
+        if (!raf) raf = requestAnimationFrame(apply);
       }
 
-      function onUp() {
+      function up() {
         if (!dragging) return;
         dragging = false;
         if (!moved && typeof onTap === 'function') onTap();
       }
 
-      handle.addEventListener('mousedown', onDown);
-      document.addEventListener('mousemove', onMove);
-      document.addEventListener('mouseup', onUp);
+      handle.addEventListener('mousedown', down);
+      document.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', up);
 
-      handle.addEventListener('touchstart', onDown, { passive: true });
-      document.addEventListener('touchmove', onMove, { passive: true });
-      document.addEventListener('touchend', onUp);
+      handle.addEventListener('touchstart', down, { passive: true });
+      document.addEventListener('touchmove', move, { passive: true });
+      document.addEventListener('touchend', up);
     }
 
-    (function start() {
+    (function init() {
       const logo = document.getElementById('floatLogo');
-      const panel = document.getElementById('panelWrap');
+      const panel = document.getElementById('panelFrame');
       const head = document.getElementById('panelDragHead');
 
-      enableFastDrag(logo, logo, togglePanel);
-      enableFastDrag(panel, head, null);
+      bindDrag(logo, logo, togglePanel);
+      bindDrag(panel, head, null);
 
-      logo.setPos(14, 72);
-      panel.setPos(
+      logo.moveTo(14, 68);
+      panel.moveTo(
         Math.max(12, (window.innerWidth - panel.offsetWidth) / 2),
         Math.max(12, (window.innerHeight - panel.offsetHeight) / 2)
       );
 
-      if (localStorage.getItem('st_panel_active') === '1') {
+      if (localStorage.getItem('st_active_v3') === '1') {
         document.getElementById('lockScreen').classList.add('hidden');
-        document.getElementById('mainScreen').classList.remove('hidden');
+        document.getElementById('activeScreen').classList.remove('hidden');
       }
 
-      tickEngine();
-      setInterval(tickEngine, 1000);
+      runLoop();
+      setInterval(runLoop, 1000);
     })();
   </script>
 </body>
