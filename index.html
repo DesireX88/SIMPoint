@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST Team — AI Signal Panel</title>
+  <title>ST Team — Full Neon Signal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -22,118 +22,122 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.24), transparent 45%),
-        #050711;
+        radial-gradient(circle at 18% 18%, rgba(34, 211, 238, 0.24), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(236, 72, 153, 0.26), transparent 45%),
+        #040611;
     }
 
-    @keyframes neonFlow {
+    @keyframes neonSweep {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    /* Floating Logo Bubble with User Photo */
-    .float-logo {
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.65), 0 0 32px rgba(236, 72, 153, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(236, 72, 153, 0.75), 0 0 40px rgba(34, 211, 238, 0.65);
+      }
+    }
+
+    /* Full Lighting Floating ST Bubble */
+    .st-bubble {
       position: fixed;
       left: 0;
       top: 0;
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       padding: 2.5px;
-      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899);
-      background-size: 250% 250%;
-      animation: neonFlow 3.5s ease infinite;
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.55), 0 0 28px rgba(236, 72, 153, 0.35);
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22d3ee);
+      background-size: 300% 300%;
+      animation: neonSweep 3.5s linear infinite, neonPulse 2.5s ease-in-out infinite;
       z-index: 300;
       touch-action: none;
       user-select: none;
       will-change: transform;
     }
 
-    .float-logo-inner {
+    .st-bubble-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      overflow: hidden;
-      background: #090d1f;
-      position: relative;
+      background: radial-gradient(circle at 30% 25%, #1e1642, #070a18 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       pointer-events: none;
+      overflow: hidden;
     }
 
-    .float-logo-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .st-logo-svg {
+      width: 86%;
+      height: 86%;
       display: block;
     }
 
-    /* Neon Panel Frame */
-    .panel-frame {
+    /* Compact Full-Lighting Neon Card */
+    .st-panel {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(300px, calc(100vw - 24px));
-      border-radius: 20px;
+      width: min(292px, calc(100vw - 22px));
+      border-radius: 19px;
       padding: 2.5px;
-      background: linear-gradient(135deg, #22d3ee, #8b5cf6, #ec4899);
-      background-size: 260% 260%;
-      animation: neonFlow 4.5s ease infinite;
-      box-shadow: 0 0 26px rgba(34, 211, 238, 0.28), 0 0 32px rgba(236, 72, 153, 0.28), 0 18px 42px rgba(0, 0, 0, 0.85);
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22d3ee);
+      background-size: 300% 300%;
+      animation: neonSweep 4s linear infinite, neonPulse 3s ease-in-out infinite;
       z-index: 200;
       user-select: none;
       will-change: transform;
     }
 
-    .panel-inner {
+    .st-panel-body {
       background: #060916;
-      border-radius: 18px;
-      padding: 12px;
+      border-radius: 17px;
+      padding: 11px;
       color: #f8fafc;
     }
 
-    .panel-head {
+    .st-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-bottom: 9px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
       cursor: grab;
       touch-action: none;
     }
 
-    .panel-head:active {
+    .st-head:active {
       cursor: grabbing;
     }
 
-    .brand-box {
+    .st-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       pointer-events: none;
     }
 
-    .head-pic {
+    .st-mini-logo {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      overflow: hidden;
-      border: 1.5px solid #22d3ee;
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+      background: radial-gradient(circle at 30% 25%, #241952, #070a18 75%);
+      border: 1.5px solid #e879f9;
+      box-shadow: 0 0 12px rgba(232, 121, 249, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .head-pic img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-title {
+    .st-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
       font-weight: 900;
@@ -141,28 +145,30 @@
       background: linear-gradient(90deg, #38bdf8, #e879f9);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(232, 121, 249, 0.45));
     }
 
-    .head-actions {
+    .st-head-right {
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .online-pill {
-      font-size: 9.5px;
+    .st-online {
+      font-size: 9px;
       font-weight: 800;
       color: #4ade80;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.4);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
       padding: 2px 7px;
       border-radius: 999px;
     }
 
-    .hide-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #e2e8f0;
+    .st-hide {
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px solid rgba(236, 72, 153, 0.5);
+      color: #f9a8d4;
       font-size: 9px;
       font-weight: 800;
       padding: 3px 7px;
@@ -174,99 +180,96 @@
       display: none !important;
     }
 
-    /* Key Activation View */
-    .key-wrap {
+    /* Key Screen */
+    .st-lock {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding: 2px 0;
+      gap: 8px;
     }
 
-    .sub-tag {
+    .st-sub {
       text-align: center;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       letter-spacing: 1.2px;
-      color: #94a3b8;
+      color: #e879f9;
+      text-shadow: 0 0 10px rgba(232, 121, 249, 0.55);
     }
 
-    .key-box {
+    .st-key-box {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #0c1226;
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
-      border-radius: 12px;
-      padding: 0 11px;
-      box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.12);
+      gap: 7px;
+      background: #0b1126;
+      border: 1.5px solid rgba(34, 211, 238, 0.65);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25), inset 0 0 10px rgba(34, 211, 238, 0.15);
+      border-radius: 11px;
+      padding: 0 10px;
     }
 
-    .key-icon {
-      font-size: 13px;
-      color: #94a3b8;
-    }
-
-    .key-input {
+    .st-key-in {
       width: 100%;
       border: none;
       background: transparent;
       color: #fff;
-      padding: 11px 4px;
+      padding: 10px 4px;
       font-size: 12px;
       font-weight: 700;
       outline: none;
     }
 
-    .activate-btn {
+    .st-act-btn {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 11px;
+      padding: 10px;
       background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+      background-size: 220% 220%;
+      animation: neonSweep 3.5s linear infinite;
       color: #fff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.8px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
     }
 
-    .err-txt {
-      color: #f87171;
-      font-size: 10.5px;
-      font-weight: 700;
+    .st-err {
+      color: #fb7185;
+      font-size: 10px;
+      font-weight: 800;
       text-align: center;
-      min-height: 14px;
+      min-height: 13px;
     }
 
-    /* Active Signal View */
-    .top-signal-row {
+    /* Active Signal Screen */
+    .st-top-boxes {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 7px;
       margin-bottom: 8px;
     }
 
-    .box-neon-cyan {
-      background: linear-gradient(145deg, #0d1630, #090e20);
-      border: 1.5px solid rgba(34, 211, 238, 0.48);
-      box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.14);
-      border-radius: 12px;
+    .st-box-cyan {
+      background: linear-gradient(145deg, #0c1733, #070c1c);
+      border: 1.5px solid rgba(34, 211, 238, 0.68);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.28), inset 0 0 12px rgba(34, 211, 238, 0.16);
+      border-radius: 11px;
       padding: 8px 6px;
       text-align: center;
     }
 
-    .box-neon-pink {
-      background: linear-gradient(145deg, #170e2e, #0b091a);
-      border: 1.5px solid rgba(236, 72, 153, 0.5);
-      box-shadow: inset 0 0 12px rgba(236, 72, 153, 0.14);
-      border-radius: 12px;
+    .st-box-pink {
+      background: linear-gradient(145deg, #1a0d33, #090717);
+      border: 1.5px solid rgba(236, 72, 153, 0.7);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.28), inset 0 0 12px rgba(236, 72, 153, 0.16);
+      border-radius: 11px;
       padding: 8px 6px;
       text-align: center;
     }
 
-    .lbl-sm {
+    .st-lbl {
       display: block;
       font-size: 9px;
       font-weight: 700;
@@ -274,36 +277,37 @@
       margin-bottom: 2px;
     }
 
-    .val-big {
+    .st-sig {
       font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: #4ade80;
-      text-shadow: 0 0 12px rgba(74, 222, 128, 0.55);
+      text-shadow: 0 0 14px rgba(74, 222, 128, 0.75);
     }
 
-    .val-big.small {
+    .st-sig.small {
       color: #f472b6;
-      text-shadow: 0 0 12px rgba(244, 114, 182, 0.55);
+      text-shadow: 0 0 14px rgba(244, 114, 182, 0.75);
     }
 
-    .val-num {
+    .st-num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: #e879f9;
-      text-shadow: 0 0 12px rgba(232, 121, 249, 0.55);
+      text-shadow: 0 0 14px rgba(232, 121, 249, 0.75);
     }
 
-    .conf-card {
-      background: #0c1226;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+    .st-conf {
+      background: #0b1126;
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
       border-radius: 11px;
       padding: 7px 9px;
       margin-bottom: 8px;
     }
 
-    .conf-top {
+    .st-conf-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -312,62 +316,66 @@
       margin-bottom: 5px;
     }
 
-    .conf-top span { color: #e2e8f0; }
-    .conf-top strong { color: #22d3ee; font-family: 'Orbitron', sans-serif; }
+    .st-conf-top strong {
+      color: #22d3ee;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+    }
 
-    .meter-bg {
+    .st-bar {
       width: 100%;
       height: 6px;
-      background: #060914;
+      background: #050812;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .meter-fill {
+    .st-bar-fill {
       height: 100%;
       width: 94%;
-      background: linear-gradient(90deg, #22d3ee, #4ade80);
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #4ade80);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
-    .hist-card {
-      background: #0c1226;
-      border: 1.5px solid rgba(168, 85, 247, 0.42);
-      border-radius: 12px;
+    .st-hist {
+      background: #0b1126;
+      border: 1.5px solid rgba(168, 85, 247, 0.6);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
+      border-radius: 11px;
       padding: 7px;
       margin-bottom: 8px;
     }
 
-    .hist-head {
+    .st-hist-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 10px;
       font-weight: 800;
-      color: #f8fafc;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       padding: 0 2px;
     }
 
-    .view-chip {
-      font-size: 8.5px;
-      color: #e879f9;
-      border: 1px solid rgba(232, 121, 249, 0.45);
-      padding: 1px 6px;
-      border-radius: 999px;
+    .st-sec {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px;
+      color: #4ade80;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
     }
 
-    .hist-rows {
+    .st-rows {
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
-    .hist-row {
-      background: #070b18;
+    .st-row {
+      background: #060a17;
+      border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 7px;
-      padding: 5px 7px;
+      padding: 4px 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -375,30 +383,28 @@
       font-weight: 800;
     }
 
-    .tg-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+    .st-tg {
+      display: block;
       width: 100%;
       padding: 8px;
       border-radius: 10px;
+      text-align: center;
       text-decoration: none;
-      background: linear-gradient(90deg, #0284c7, #2563eb);
+      background: linear-gradient(90deg, #06b6d4, #2563eb, #a855f7);
       color: #fff;
       font-size: 10.5px;
       font-weight: 800;
       margin-bottom: 6px;
-      box-shadow: 0 0 14px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.55);
     }
 
-    .lock-btn {
+    .st-lock-btn {
       width: 100%;
       padding: 6px;
       border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: transparent;
-      color: #94a3b8;
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      background: rgba(236, 72, 153, 0.08);
+      color: #cbd5e1;
       font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
@@ -407,139 +413,161 @@
 </head>
 <body>
 
-  <!-- Floating Logo Bubble -->
-  <div class="float-logo" id="floatLogo">
-    <div class="float-logo-inner">
-      <img src="avatar.jpg?v=2" alt="Logo" />
-    </div>
+  <!-- Built-in Glowing ST Logo Template -->
+  <template id="stLogoTpl">
+    <svg class="st-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="stGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee" />
+          <stop offset="50%" stop-color="#c084fc" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+      </defs>
+      <path d="M32 28 L39 16 L50 25 L61 16 L68 28 Z" fill="#facc15" />
+      <ellipse cx="50" cy="56" rx="38" ry="18" transform="rotate(-16 50 56)" fill="none" stroke="url(#stGrad)" stroke-width="4" />
+      <text x="50" y="64" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="31" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#stGrad)" stroke-width="1.2">ST</text>
+    </svg>
+  </template>
+
+  <!-- Floating Full-Lighting ST Bubble -->
+  <div class="st-bubble" id="stBubble">
+    <div class="st-bubble-inner" id="bubbleLogoSlot"></div>
   </div>
 
-  <!-- Floating Neon Panel -->
-  <div class="panel-frame" id="panelFrame">
-    <div class="panel-inner">
+  <!-- Floating Full-Lighting ST Panel -->
+  <div class="st-panel" id="stPanel">
+    <div class="st-panel-body">
 
-      <div class="panel-head" id="panelDragHead">
-        <div class="brand-box">
-          <div class="head-pic">
-            <img src="avatar.jpg?v=2" alt="Icon" />
-          </div>
-          <div class="brand-title">AI SIGNAL PANEL</div>
+      <div class="st-head" id="stDragHead">
+        <div class="st-brand">
+          <div class="st-mini-logo" id="headLogoSlot"></div>
+          <div class="st-title">ST SIGNAL</div>
         </div>
-        <div class="head-actions">
-          <span class="online-pill">● Online</span>
-          <button class="hide-pill" onclick="togglePanel()">HIDE</button>
+        <div class="st-head-right">
+          <span class="st-online">● Online</span>
+          <button class="st-hide" onclick="togglePanel()">HIDE</button>
         </div>
       </div>
 
-      <!-- Access Key Screen -->
-      <div id="lockScreen" class="key-wrap">
-        <div class="sub-tag">PREMIUM SIGNAL PANEL</div>
-        <div class="key-box">
-          <span class="key-icon">🔑</span>
-          <input type="password" id="keyInput" class="key-input" placeholder="Enter Access Key" />
+      <!-- Password Screen (TUSHAR4T7) -->
+      <div id="lockView" class="st-lock">
+        <div class="st-sub">ST TEAM • FULL NEON</div>
+        <div class="st-key-box">
+          <span>🔑</span>
+          <input type="password" id="passBox" class="st-key-in" placeholder="Enter Password" />
         </div>
-        <button class="activate-btn" onclick="activatePanel()">🔒 Activate</button>
-        <div class="err-txt" id="errTxt"></div>
+        <button class="st-act-btn" onclick="unlockPanel()">⚡ Activate</button>
+        <div class="st-err" id="errBox"></div>
       </div>
 
       <!-- Active Signal Screen -->
-      <div id="activeScreen" class="hidden">
-        <div class="top-signal-row">
-          <div class="box-neon-cyan">
-            <span class="lbl-sm">Current Signal</span>
-            <div class="val-big" id="sigOut">BIG ▲</div>
+      <div id="signalView" class="hidden">
+        <div class="st-top-boxes">
+          <div class="st-box-cyan">
+            <span class="st-lbl">Current Signal</span>
+            <div class="st-sig" id="sigText">BIG ▲</div>
           </div>
-          <div class="box-neon-pink">
-            <span class="lbl-sm">Next Number</span>
-            <div class="val-num" id="numOut">6</div>
-          </div>
-        </div>
-
-        <div class="conf-card">
-          <div class="conf-top">
-            <span>🛡 Confidence</span>
-            <strong id="confOut">94%</strong>
-          </div>
-          <div class="meter-bg">
-            <div class="meter-fill" id="confFill"></div>
+          <div class="st-box-pink">
+            <span class="st-lbl">Next Number</span>
+            <div class="st-num" id="numText">6</div>
           </div>
         </div>
 
-        <div class="hist-card">
-          <div class="hist-head">
-            <span>📈 Live Signals History</span>
-            <span class="view-chip" id="timerChip">30s</span>
+        <div class="st-conf">
+          <div class="st-conf-top">
+            <span>Confidence</span>
+            <strong id="confText">94%</strong>
           </div>
-          <div class="hist-rows" id="histRows"></div>
+          <div class="st-bar">
+            <div class="st-bar-fill" id="confBar"></div>
+          </div>
         </div>
 
-        <a href="https://t.me/your_channel_here" target="_blank" rel="noopener noreferrer" class="tg-link-btn">
+        <div class="st-hist">
+          <div class="st-hist-top">
+            <span>Live Signals History</span>
+            <span class="st-sec" id="secText">30s</span>
+          </div>
+          <div class="st-rows" id="histRows"></div>
+        </div>
+
+        <a href="https://t.me/your_channel_here" target="_blank" rel="noopener noreferrer" class="st-tg">
           ✈ Join Telegram Channel
         </a>
 
-        <button class="lock-btn" onclick="lockPanel()">Lock Key</button>
+        <button class="st-lock-btn" onclick="lockPanel()">Lock Password</button>
       </div>
 
     </div>
   </div>
 
   <script>
-    const KEY_CODE = '1234';
-    const INTERVAL_SEC = 30;
-    const bootSec = Math.floor(Date.now() / 1000);
-    let baseId = 1048;
-    let lastCycle = -1;
+    const PASS_KEY = 'TUSHAR4T7';
+    const CYCLE_SEC = 30;
+    const startEpoch = Math.floor(Date.now() / 1000);
+    let baseSerial = 1048;
+    let prevStep = -1;
 
-    let historyList = [
+    let histData = [
       { id: '#1047', pick: 'BIG', st: 'WIN', tm: '10:44 PM' },
       { id: '#1046', pick: 'SMALL', st: 'WIN', tm: '10:43 PM' },
       { id: '#1045', pick: 'BIG', st: 'WIN', tm: '10:42 PM' },
       { id: '#1044', pick: 'SMALL', st: 'WIN', tm: '10:41 PM' }
     ];
 
-    function togglePanel() {
-      document.getElementById('panelFrame').classList.toggle('hidden');
+    function mountLogos() {
+      const tpl = document.getElementById('stLogoTpl');
+      const bSlot = document.getElementById('bubbleLogoSlot');
+      const hSlot = document.getElementById('headLogoSlot');
+      bSlot.innerHTML = '';
+      hSlot.innerHTML = '';
+      bSlot.appendChild(tpl.content.cloneNode(true));
+      hSlot.appendChild(tpl.content.cloneNode(true));
     }
 
-    function activatePanel() {
-      const val = document.getElementById('keyInput').value.trim();
-      const err = document.getElementById('errTxt');
-      if (val !== KEY_CODE) {
-        err.innerText = 'Invalid Access Key';
+    function togglePanel() {
+      document.getElementById('stPanel').classList.toggle('hidden');
+    }
+
+    function unlockPanel() {
+      const val = document.getElementById('passBox').value.trim();
+      const err = document.getElementById('errBox');
+      if (val !== PASS_KEY) {
+        err.innerText = 'Wrong Password!';
         return;
       }
       err.innerText = '';
-      localStorage.setItem('st_active_v3', '1');
-      document.getElementById('lockScreen').classList.add('hidden');
-      document.getElementById('activeScreen').classList.remove('hidden');
-      lastCycle = -1;
-      runLoop();
+      localStorage.setItem('st_pass_ok', '1');
+      document.getElementById('lockView').classList.add('hidden');
+      document.getElementById('signalView').classList.remove('hidden');
+      prevStep = -1;
+      stepEngine();
     }
 
     function lockPanel() {
-      localStorage.removeItem('st_active_v3');
-      document.getElementById('keyInput').value = '';
-      document.getElementById('activeScreen').classList.add('hidden');
-      document.getElementById('lockScreen').classList.remove('hidden');
+      localStorage.removeItem('st_pass_ok');
+      document.getElementById('passBox').value = '';
+      document.getElementById('signalView').classList.add('hidden');
+      document.getElementById('lockView').classList.remove('hidden');
     }
 
-    function formatTimeNow() {
+    function nowClock() {
       return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    function generatePick(seed) {
-      const nextNum = (seed * 7 + 3) % 10;
+    function makeSignal(n) {
+      const nextNum = (n * 7 + 3) % 10;
       const pick = nextNum >= 5 ? 'BIG' : 'SMALL';
-      const conf = 86 + ((seed * 3) % 11);
+      const conf = 86 + ((n * 3) % 11);
       return { pick, nextNum, conf };
     }
 
     function drawHistory() {
       const wrap = document.getElementById('histRows');
       wrap.innerHTML = '';
-      historyList.slice(0, 4).forEach(item => {
+      histData.slice(0, 4).forEach(item => {
         const div = document.createElement('div');
-        div.className = 'hist-row';
+        div.className = 'st-row';
         const col = item.pick === 'BIG' ? '#38bdf8' : '#e879f9';
         div.innerHTML = `
           <span style="color:#94a3b8;">${item.id}</span>
@@ -551,46 +579,46 @@
       });
     }
 
-    function drawSignal(seed) {
-      const data = generatePick(seed);
-      const sEl = document.getElementById('sigOut');
-      sEl.innerText = data.pick === 'BIG' ? 'BIG ▲' : 'SMALL ▼';
-      sEl.className = data.pick === 'BIG' ? 'val-big' : 'val-big small';
+    function drawCurrent(n) {
+      const d = makeSignal(n);
+      const sEl = document.getElementById('sigText');
+      sEl.innerText = d.pick === 'BIG' ? 'BIG ▲' : 'SMALL ▼';
+      sEl.className = d.pick === 'BIG' ? 'st-sig' : 'st-sig small';
 
-      document.getElementById('numOut').innerText = String(data.nextNum);
-      document.getElementById('confOut').innerText = `${data.conf}%`;
-      document.getElementById('confFill').style.width = `${data.conf}%`;
+      document.getElementById('numText').innerText = String(d.nextNum);
+      document.getElementById('confText').innerText = `${d.conf}%`;
+      document.getElementById('confBar').style.width = `${d.conf}%`;
     }
 
-    function runLoop() {
-      const now = Math.floor(Date.now() / 1000);
-      const elapsed = Math.max(0, now - bootSec);
-      const cycle = Math.floor(elapsed / INTERVAL_SEC);
-      const rem = INTERVAL_SEC - (elapsed % INTERVAL_SEC);
+    function stepEngine() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const elapsed = Math.max(0, nowSec - startEpoch);
+      const step = Math.floor(elapsed / CYCLE_SEC);
+      const rem = CYCLE_SEC - (elapsed % CYCLE_SEC);
 
-      const chip = document.getElementById('timerChip');
-      if (chip) chip.innerText = `${rem}s`;
+      const secEl = document.getElementById('secText');
+      if (secEl) secEl.innerText = `${rem}s`;
 
-      if (cycle !== lastCycle) {
-        if (lastCycle !== -1) {
-          const prevSeed = baseId + lastCycle;
-          const prevData = generatePick(prevSeed);
-          historyList.unshift({
-            id: `#${prevSeed}`,
-            pick: prevData.pick,
+      if (step !== prevStep) {
+        if (prevStep !== -1) {
+          const oldNum = baseSerial + prevStep;
+          const oldSig = makeSignal(oldNum);
+          histData.unshift({
+            id: `#${oldNum}`,
+            pick: oldSig.pick,
             st: 'WIN',
-            tm: formatTimeNow()
+            tm: nowClock()
           });
-          if (historyList.length > 6) historyList.pop();
+          if (histData.length > 6) histData.pop();
         }
-        lastCycle = cycle;
-        drawSignal(baseId + cycle);
+        prevStep = step;
+        drawCurrent(baseSerial + step);
         drawHistory();
       }
     }
 
-    function bindDrag(el, handle, onTap) {
-      let dragging = false, moved = false;
+    function attachDrag(el, handle, onTap) {
+      let downFlag = false, movedFlag = false;
       let sx = 0, sy = 0, x = 0, y = 0, tx = 0, ty = 0;
       let raf = null;
 
@@ -603,68 +631,70 @@
         raf = null;
       }
 
-      el.moveTo = function(nx, ny) {
+      el.setXY = function(nx, ny) {
         tx = nx;
         ty = ny;
         apply();
       };
 
-      function down(e) {
+      function onStart(e) {
         if (e.target.closest('button')) return;
         const pt = e.touches ? e.touches[0] : e;
-        dragging = true;
-        moved = false;
+        downFlag = true;
+        movedFlag = false;
         sx = pt.clientX - x;
         sy = pt.clientY - y;
       }
 
-      function move(e) {
-        if (!dragging) return;
+      function onMove(e) {
+        if (!downFlag) return;
         const pt = e.touches ? e.touches[0] : e;
         const nx = pt.clientX - sx;
         const ny = pt.clientY - sy;
-        if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) moved = true;
+        if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) movedFlag = true;
         tx = nx;
         ty = ny;
         if (!raf) raf = requestAnimationFrame(apply);
       }
 
-      function up() {
-        if (!dragging) return;
-        dragging = false;
-        if (!moved && typeof onTap === 'function') onTap();
+      function onEnd() {
+        if (!downFlag) return;
+        downFlag = false;
+        if (!movedFlag && typeof onTap === 'function') onTap();
       }
 
-      handle.addEventListener('mousedown', down);
-      document.addEventListener('mousemove', move);
-      document.addEventListener('mouseup', up);
+      handle.addEventListener('mousedown', onStart);
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
 
-      handle.addEventListener('touchstart', down, { passive: true });
-      document.addEventListener('touchmove', move, { passive: true });
-      document.addEventListener('touchend', up);
+      handle.addEventListener('touchstart', onStart, { passive: true });
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchend', onEnd);
     }
 
     (function init() {
-      const logo = document.getElementById('floatLogo');
-      const panel = document.getElementById('panelFrame');
-      const head = document.getElementById('panelDragHead');
+      mountLogos();
 
-      bindDrag(logo, logo, togglePanel);
-      bindDrag(panel, head, null);
+      const bubble = document.getElementById('stBubble');
+      const panel = document.getElementById('stPanel');
+      const head = document.getElementById('stDragHead');
 
-      logo.moveTo(14, 68);
-      panel.moveTo(
-        Math.max(12, (window.innerWidth - panel.offsetWidth) / 2),
-        Math.max(12, (window.innerHeight - panel.offsetHeight) / 2)
+      attachDrag(bubble, bubble, togglePanel);
+      attachDrag(panel, head, null);
+
+      bubble.setXY(14, 65);
+      panel.setXY(
+        Math.max(11, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(11, (window.innerHeight - panel.offsetHeight) / 2)
       );
 
-      if (localStorage.getItem('st_active_v3') === '1') {
-        document.getElementById('lockScreen').classList.add('hidden');
-        document.getElementById('activeScreen').classList.remove('hidden');
+      if (localStorage.getItem('st_pass_ok') === '1') {
+        document.getElementById('lockView').classList.add('hidden');
+        document.getElementById('signalView').classList.remove('hidden');
       }
 
-      runLoop();
-      setInterval(runLoop, 1000);
+      stepEngine();
+      setInterval(stepEngine, 1000);
     })();
   </script>
 </body>
